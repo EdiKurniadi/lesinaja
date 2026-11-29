@@ -719,7 +719,7 @@ export function ProctoredExamClient() {
     const pkg = resolveExamPackageByStartCode(UJIAN_PACKAGES, startCodeInput);
     if (!pkg) {
       setStartError(
-        "Kode mulai ujian tidak valid atau sudah kedaluwarsa (kode berganti setiap 5 menit). Minta kode terbaru dari pengawas."
+        "Kode tidak valid atau kedaluwarsa. Minta kode terbaru dari pengawas."
       );
       return;
     }
@@ -1064,32 +1064,31 @@ export function ProctoredExamClient() {
   if (session && activePackage && session.phase === "completed") {
     const answeredCount = Object.keys(session.answers).length;
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-background p-4 text-foreground sm:p-8 lg:p-10">
-        <div className="w-full max-w-2xl border-2 border-black bg-warm-white p-6 shadow-[6px_6px_0_0_#10100f] sm:p-8">
-          <div className="inline-flex items-center gap-2 border border-black bg-signal px-3 py-1 font-mono text-xs font-bold uppercase">
-            <ShieldCheck className="size-4" /> Jawaban Terenkripsi AES-256-GCM
+      <main data-exam-portal className="flex min-h-dvh min-w-0 items-start justify-center bg-background px-3 py-5 text-foreground sm:items-center sm:p-8 lg:p-10">
+        <div className="min-w-0 w-full max-w-2xl border-2 border-black bg-warm-white p-4 shadow-[4px_4px_0_0_#10100f] sm:p-8 sm:shadow-[6px_6px_0_0_#10100f]">
+          <div className="inline-flex max-w-full items-center gap-2 border border-black bg-signal px-2.5 py-1 font-mono text-[11px] font-bold uppercase sm:text-xs">
+            <ShieldCheck className="size-4 shrink-0" /> Jawaban Terenkripsi
           </div>
-          <h1 className="mt-4 text-3xl font-black uppercase tracking-tight sm:text-4xl">
-            Sesi Ujian Selesai
+          <h1 className="mt-4 text-2xl font-black uppercase tracking-tight sm:text-4xl">
+            Ujian Selesai
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Nilai ujian hanya dapat dibaca dan dihitung melalui sistem pengawas.
-            Silakan unduh file jawaban terenkripsi di bawah ini, lalu nyalakan
-            kembali internet untuk mengirim file ke pengawas.
+            Unduh jawaban, lalu nyalakan internet untuk mengirimnya ke pengawas.
+            Nilai diperiksa oleh pengawas.
           </p>
 
-          <div className="mt-6 grid gap-3 border-2 border-black bg-background p-4 font-mono text-xs sm:grid-cols-2">
-            <div>
+          <div className="mt-5 grid min-w-0 gap-3 border-2 border-black bg-background p-3 font-mono text-xs sm:mt-6 sm:grid-cols-2 sm:p-4">
+            <div className="min-w-0">
               <span className="block text-muted-foreground uppercase">Peserta</span>
-              <strong className="text-sm">{session.participantName}</strong>
+              <strong className="mt-1 block text-sm [overflow-wrap:anywhere]">{session.participantName}</strong>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="block text-muted-foreground uppercase">Device ID</span>
-              <strong className="text-sm">{session.deviceId}</strong>
+              <strong className="mt-1 block text-sm [overflow-wrap:anywhere]">{session.deviceId}</strong>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="block text-muted-foreground uppercase">Paket Ujian</span>
-              <strong className="text-sm">{activePackage.title}</strong>
+              <strong className="mt-1 block text-sm [overflow-wrap:anywhere]">{activePackage.title}</strong>
             </div>
             <div>
               <span className="block text-muted-foreground uppercase">Terjawab</span>
@@ -1100,12 +1099,12 @@ export function ProctoredExamClient() {
           </div>
 
           {encryptionError && (
-            <div className="mt-4 border-2 border-brand-red bg-brand-red-soft p-3 text-sm font-bold text-brand-red">
+            <div className="mt-4 border-2 border-brand-red bg-brand-red-soft p-3 text-sm font-bold text-brand-red [overflow-wrap:anywhere]">
               {encryptionError}
             </div>
           )}
 
-          <div className="mt-6 space-y-3">
+          <div className="mt-5 min-w-0 space-y-3 sm:mt-6">
             {submissionBackup ? (
               <>
                 <Button
@@ -1116,12 +1115,13 @@ export function ProctoredExamClient() {
                       submissionBackup.envelope
                     )
                   }
-                  className="h-14 w-full rounded-none bg-brand-blue text-base font-black uppercase text-white hover:bg-brand-blue-hover"
+                  className="h-auto min-h-12 w-full whitespace-normal rounded-none bg-brand-blue px-3 py-3 text-sm font-black uppercase leading-snug text-white hover:bg-brand-blue-hover sm:min-h-14 sm:text-base"
                 >
-                  <Download className="size-5" /> Unduh Jawaban Terenkripsi (.json)
+                  <Download className="size-5" /> Unduh File Jawaban
                 </Button>
                 <p className="break-all border border-black bg-secondary p-2.5 font-mono text-[11px]">
-                  Nama file: <strong>{submissionBackup.filename}</strong>
+                  <span className="block text-muted-foreground">Nama file</span>
+                  <strong className="mt-1 block">{submissionBackup.filename}</strong>
                 </p>
               </>
             ) : (
@@ -1135,26 +1135,26 @@ export function ProctoredExamClient() {
                     shuffledQuestions
                   )
                 }
-                className="h-14 w-full rounded-none bg-brand-blue text-base font-black uppercase text-white"
+                className="h-auto min-h-12 w-full whitespace-normal rounded-none bg-brand-blue px-3 py-3 text-sm font-black uppercase leading-snug text-white sm:min-h-14 sm:text-base"
               >
                 {isEncrypting
-                  ? "Mengenkripsi Jawaban..."
-                  : "Siapkan File Jawaban Terenkripsi"}
+                  ? "Menyiapkan File..."
+                  : "Siapkan File Jawaban"}
               </Button>
             )}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-black pt-5">
+          <div className="mt-6 flex min-w-0 flex-col gap-3 border-t border-black pt-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pt-5">
             <p className="text-xs text-muted-foreground">
-              Cadangan file terakhir otomatis tersimpan di perangkat ini.
+              Cadangan jawaban tersimpan di perangkat ini.
             </p>
             <Button
               type="button"
               variant="outline"
               onClick={() => setShowResetConfirm(true)}
-              className="rounded-none border-black font-mono text-xs uppercase"
+              className="h-auto min-h-11 w-full whitespace-normal rounded-none border-black font-mono text-xs uppercase sm:w-auto"
             >
-              Ujian Baru / Keluar
+              Tutup Sesi
             </Button>
           </div>
         </div>
@@ -1166,14 +1166,13 @@ export function ProctoredExamClient() {
             aria-label="Pastikan file jawaban sudah terunduh"
             className="fixed inset-0 z-[110] flex items-center justify-center bg-black/60 p-4"
           >
-            <div className="w-full max-w-md border-2 border-black bg-background p-6 shadow-[6px_6px_0_0_#10100f]">
+            <div className="max-h-[calc(100dvh-2rem)] min-w-0 w-full max-w-md overflow-y-auto border-2 border-black bg-background p-4 shadow-[4px_4px_0_0_#10100f] sm:p-6">
               <h2 className="text-lg font-black uppercase">
-                Pastikan File Sudah Terunduh
+                File Sudah Diunduh?
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Apakah file jawaban terenkripsi sudah berhasil diunduh dan
-                disimpan? Membuka sesi baru akan membersihkan sesi selesai saat
-                ini (cadangan unduh ulang file terakhir tetap disimpan).
+                Pastikan jawaban sudah disimpan sebelum menutup sesi.
+                Cadangan file terakhir tetap bisa diunduh ulang.
               </p>
               <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                 <Button
@@ -1581,13 +1580,13 @@ export function ProctoredExamClient() {
   // PHASE: ENTRY GATE (NO ACTIVE SESSION)
   // =========================================================================
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-background p-4 text-foreground sm:p-6 lg:p-10">
-      <div className="w-full max-w-5xl border-2 border-black bg-warm-white shadow-[6px_6px_0_0_#10100f]">
-        <section className="grid lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="border-b border-black p-5 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
+    <main data-exam-portal className="flex min-h-dvh min-w-0 items-start justify-center bg-background px-3 py-5 text-foreground sm:items-center sm:p-6 lg:p-10">
+      <div className="min-w-0 w-full max-w-5xl border-2 border-black bg-warm-white shadow-[4px_4px_0_0_#10100f] sm:shadow-[6px_6px_0_0_#10100f]">
+        <section className="grid min-w-0 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div className="min-w-0 border-b border-black p-4 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 border border-black bg-signal px-2.5 py-1 font-mono text-xs font-bold uppercase">
-                <Lock className="size-3.5" /> Gerbang Masuk Ujian
+              <span className="inline-flex max-w-full items-center gap-1.5 border border-black bg-signal px-2.5 py-1 font-mono text-xs font-bold uppercase">
+                <Lock className="size-3.5 shrink-0" /> Masuk Ujian
               </span>
               <span className="font-mono text-xs">
                 Device ID:{" "}
@@ -1597,13 +1596,13 @@ export function ProctoredExamClient() {
               </span>
             </div>
 
-            <form onSubmit={handleEnterRules} className="mt-6 space-y-5">
-              <div>
+            <form onSubmit={handleEnterRules} className="mt-5 min-w-0 space-y-4 sm:mt-6 sm:space-y-5">
+              <div className="min-w-0">
                 <label
                   htmlFor="exam-participant-name"
                   className="block font-mono text-xs font-bold uppercase tracking-[.1em]"
                 >
-                  1. Nama Lengkap Peserta
+                  1. Nama Lengkap
                 </label>
                 <input
                   id="exam-participant-name"
@@ -1613,12 +1612,12 @@ export function ProctoredExamClient() {
                     setParticipantName(e.target.value);
                     if (startError) setStartError(null);
                   }}
-                  placeholder="Masukkan nama lengkap sesuai absensi"
-                  className="mt-2 h-12 w-full border-2 border-black bg-background px-3 text-base font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                  placeholder="Nama sesuai absensi"
+                  className="mt-2 h-12 min-w-0 w-full border-2 border-black bg-background px-3 text-base font-medium focus:outline-none focus:ring-2 focus:ring-brand-blue"
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="exam-start-code"
                   className="block font-mono text-xs font-bold uppercase tracking-[.1em]"
@@ -1636,55 +1635,51 @@ export function ProctoredExamClient() {
                   autoComplete="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  placeholder="Masukkan kode mulai ujian dari pengawas"
-                  className="mt-2 h-12 w-full border-2 border-black bg-background px-3 font-mono text-base font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                  placeholder="Kode dari pengawas"
+                  className="mt-2 h-12 min-w-0 w-full border-2 border-black bg-background px-3 font-mono text-base font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-brand-blue"
                 />
                 <p className="mt-1.5 text-xs text-muted-foreground">
-                  Kode paket dihasilkan otomatis oleh sistem dan berganti setiap 5 menit.
+                  Minta kode terbaru dari pengawas. Kode berganti tiap 5 menit.
                 </p>
               </div>
 
               {startError && (
-                <p className="flex items-center gap-1.5 border border-brand-red bg-brand-red-soft p-3 font-mono text-xs font-bold text-brand-red">
+                <p className="flex items-start gap-1.5 border border-brand-red bg-brand-red-soft p-3 font-mono text-xs font-bold text-brand-red">
                   <X className="size-4 shrink-0" />
-                  {startError}
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{startError}</span>
                 </p>
               )}
 
               <Button
                 type="submit"
-                className="h-12 w-full rounded-none bg-brand-blue text-base font-black uppercase text-white hover:bg-brand-blue-hover"
+                className="h-auto min-h-12 w-full whitespace-normal rounded-none bg-brand-blue px-3 py-3 text-sm font-black uppercase leading-snug text-white hover:bg-brand-blue-hover sm:text-base"
               >
-                <Key className="size-4" /> Verifikasi &amp; Unduh Soal Ujian
+                <Key className="size-4" /> Verifikasi Kode
               </Button>
             </form>
           </div>
 
-          <aside className="flex flex-col justify-between gap-6 bg-secondary p-5 sm:p-8 lg:p-10">
+          <aside className="flex min-w-0 flex-col justify-between gap-5 bg-secondary p-4 sm:gap-6 sm:p-8 lg:p-10">
             <div className="space-y-4">
               <p className="font-mono text-xs font-bold uppercase tracking-[.14em] text-brand-red">
                 Prosedur Ujian Terkunci
               </p>
-              <h1 className="text-2xl font-black uppercase">
-                Cara Mengikuti Ujian
+              <h1 className="text-xl font-black uppercase sm:text-2xl">
+                Petunjuk Singkat
               </h1>
               <ol className="list-decimal space-y-2.5 pl-5 text-sm leading-relaxed">
                 <li>
-                  Pastikan internet <strong>masih menyala</strong> saat memasukkan kode agar seluruh soal dan gambar terunduh penuh.
+                  Biarkan <strong>internet menyala</strong> saat memasukkan kode dan memuat soal.
                 </li>
                 <li>
-                  Di layar aturan, aktifkan <strong>Fullscreen &amp; Audio</strong>, lalu{" "}
-                  <strong>matikan internet (Wi-Fi &amp; Data)</strong> untuk mulai.
+                  Aktifkan <strong>layar penuh dan audio</strong>, lalu matikan{" "}
+                  <strong>Wi-Fi dan data seluler</strong> sebelum mulai.
                 </li>
                 <li>
-                  Selama mengerjakan, dilarang berpindah tab, keluar fullscreen, atau menyalakan internet.
+                  Tetap di layar ujian. Jangan pindah aplikasi atau menyalakan internet.
                 </li>
                 <li>
-                  Setelah selesai, unduh file{" "}
-                  <code className="border border-black bg-warm-white px-1 font-mono text-xs">
-                    .lesinaja.json
-                  </code>{" "}
-                  terenkripsi dan serahkan ke pengawas.
+                  Setelah selesai, unduh jawaban dan kirim ke pengawas.
                 </li>
               </ol>
             </div>
@@ -1695,16 +1690,16 @@ export function ProctoredExamClient() {
                   type="button"
                   variant="outline"
                   onClick={() => void handleInstallApp()}
-                  className="h-11 w-full rounded-none border-2 border-black bg-signal font-mono text-xs font-bold uppercase text-black hover:bg-signal/80"
+                  className="h-auto min-h-11 w-full whitespace-normal rounded-none border-2 border-black bg-signal px-3 py-3 font-mono text-xs font-bold uppercase leading-snug text-black hover:bg-signal/80"
                 >
                   <Smartphone className="size-4" /> Instal Aplikasi Ujian
                 </Button>
               )}
 
               {lastBackup && (
-                <div className="border-2 border-black bg-warm-white p-4">
+                <div className="min-w-0 border-2 border-black bg-warm-white p-3 sm:p-4">
                   <p className="font-mono text-[10px] font-bold uppercase tracking-[.12em] text-brand-blue">
-                    Cadangan File Terakhir Tersimpan
+                    Cadangan Jawaban Terakhir
                   </p>
                   <p className="mt-1 break-all font-mono text-xs font-bold">
                     {lastBackup.filename}
@@ -1715,9 +1710,9 @@ export function ProctoredExamClient() {
                     onClick={() =>
                       downloadJsonFile(lastBackup.filename, lastBackup.envelope)
                     }
-                    className="mt-3 h-10 w-full rounded-none border-black font-mono text-xs font-bold uppercase"
+                    className="mt-3 h-auto min-h-11 w-full whitespace-normal rounded-none border-black px-3 py-3 font-mono text-xs font-bold uppercase leading-snug"
                   >
-                    <Download className="size-3.5" /> Unduh Ulang File Jawaban Terakhir
+                    <Download className="size-3.5" /> Unduh Ulang Jawaban
                   </Button>
                 </div>
               )}
