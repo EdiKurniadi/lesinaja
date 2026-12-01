@@ -2,8 +2,10 @@ import { EXAM_RULES } from "./exam-rules";
 import { ARITMATIKA_SOSIAL_DRILL_QUESTIONS } from "./aritmatika-sosial-drill-content";
 import { BAHASA_INDONESIA_DRILL_QUESTIONS } from "./bahasa-indonesia-drill-content";
 import { BELA_NEGARA_DRILL_QUESTIONS } from "./bela-negara-drill-content";
+import { GEOMETRI_DRILL_QUESTIONS } from "./geometri-drill-content";
 import { INTEGRITAS_DRILL_QUESTIONS } from "./integritas-drill-content";
 import { JEJARING_KERJA_DRILL_QUESTIONS } from "./jejaring-kerja-drill-content";
+import { KOMBINATORIKA_PELUANG_DRILL_QUESTIONS } from "./kombinatorika-peluang-drill-content";
 import { MINI_TIU_QUESTIONS } from "./mini-tiu-content";
 import { MINI_TIU_2_QUESTIONS } from "./mini-tiu-2-content";
 import { MINI_TIU_3_QUESTIONS } from "./mini-tiu-3-content";
@@ -29,6 +31,7 @@ import { PERBANDINGAN_DRILL_QUESTIONS } from "./perbandingan-drill-content";
 import { PILAR_NEGARA_DRILL_QUESTIONS } from "./pilar-negara-drill-content";
 import { PROFESIONALISME_DRILL_QUESTIONS } from "./profesionalisme-drill-content";
 import { SOSIAL_BUDAYA_DRILL_QUESTIONS } from "./sosial-budaya-drill-content";
+import { STATISTIKA_DRILL_QUESTIONS } from "./statistika-drill-content";
 import { TEKNOLOGI_INFORMASI_DRILL_QUESTIONS } from "./teknologi-informasi-drill-content";
 import { UJIAN_IPA_PACKAGE } from "./ujian-ipa-content";
 import type { Category, Choice, DrillPackage, ExamPackage, Question } from "./types";
@@ -349,7 +352,7 @@ export const ALL_EXAM_AND_TRYOUT_PACKAGES: ExamPackage[] = [
 
 const DRILL_TOPICS: Record<Category, string[]> = {
   TWK: ["Pancasila", "UUD 1945", "NKRI & Bhinneka", "Pilar Negara", "Nasionalisme", "Integritas", "Bela Negara", "Bahasa Indonesia"],
-  TIU: ["Kemampuan Verbal", "Kemampuan Numerik", "Deret & Pola", "Logika Analitis", "Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika"],
+  TIU: ["Kemampuan Verbal", "Kemampuan Numerik", "Deret & Pola", "Logika Analitis", "Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang"],
   TKP: ["Pelayanan Publik", "Profesionalisme", "Jejaring Kerja", "Teknologi Informasi", "Sosial Budaya"],
 };
 
@@ -391,6 +394,9 @@ const drillSource: Question[] = [
   ...ARITMATIKA_SOSIAL_DRILL_QUESTIONS,
   ...PERBANDINGAN_DRILL_QUESTIONS,
   ...PEMODELAN_MATEMATIKA_DRILL_QUESTIONS,
+  ...STATISTIKA_DRILL_QUESTIONS,
+  ...GEOMETRI_DRILL_QUESTIONS,
+  ...KOMBINATORIKA_PELUANG_DRILL_QUESTIONS,
   ...PELAYANAN_PUBLIK_DRILL_QUESTIONS,
   ...PROFESIONALISME_DRILL_QUESTIONS,
   ...JEJARING_KERJA_DRILL_QUESTIONS,
