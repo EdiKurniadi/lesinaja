@@ -75,6 +75,12 @@ export const PACKAGE_ACCESS_CODES: Record<string, string> = {
   "tiu-perbandingan-3": "TIUPERBANDINGAN3BC27",
   "tiu-perbandingan-4": "TIUPERBANDINGAN4DE65",
   "tiu-perbandingan-5": "TIUPERBANDINGAN5FG14",
+  "tiu-pemodelan-matematika-1": "TIUPEMODELAN1JK74",
+  "tiu-pemodelan-matematika-2": "TIUPEMODELAN2LM38",
+  "tiu-pemodelan-matematika-3": "TIUPEMODELAN3NP62",
+  "tiu-pemodelan-matematika-4": "TIUPEMODELAN4QR85",
+  "tiu-pemodelan-matematika-5": "TIUPEMODELAN5ST19",
+  "tiu-pemodelan-matematika-6": "TIUPEMODELAN6UV47",
 
   // === DRILL TKP ===
   "tkp-pelayanan-publik-1": "TKPPELAYANANPUBLIK1MN39",
