@@ -87,6 +87,11 @@ export const PACKAGE_ACCESS_CODES: Record<string, string> = {
   "tiu-geometri-2": "TIUGEOMETRI2CD87",
   "tiu-kombinatorika-dan-peluang-1": "TIUKOMBINATORIKA1EF41",
   "tiu-kombinatorika-dan-peluang-2": "TIUKOMBINATORIKA2GH96",
+  "tiu-pecahan-desimal-dan-persen-1": "TIUPECAHAN1JK35",
+  "tiu-pecahan-desimal-dan-persen-2": "TIUPECAHAN2LM78",
+  "tiu-pecahan-desimal-dan-persen-3": "TIUPECAHAN3NP42",
+  "tiu-pecahan-desimal-dan-persen-4": "TIUPECAHAN4QR69",
+  "tiu-pecahan-desimal-dan-persen-5": "TIUPECAHAN5ST84",
 
   // === DRILL TKP ===
   "tkp-pelayanan-publik-1": "TKPPELAYANANPUBLIK1MN39",

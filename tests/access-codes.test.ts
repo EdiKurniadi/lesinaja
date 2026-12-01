@@ -12,7 +12,7 @@ import { ALL_TRYOUT_PACKAGES, DRILL_PACKAGES } from "../lib/content";
 
 test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
   assert.equal(ALL_TRYOUT_PACKAGES.length, 14);
-  assert.equal(DRILL_PACKAGES.length, 84);
+  assert.equal(DRILL_PACKAGES.length, 89);
 
   for (const pkg of ALL_TRYOUT_PACKAGES) {
     const code = getPackageAccessCode(pkg.id);
@@ -26,7 +26,24 @@ test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
     assert.match(code, /^[A-Z0-9]{5,35}$/, `Format kode ${code} tidak valid`);
   }
 
-  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 98);
+  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 103);
+});
+
+test("kode akses Drill Pecahan, Desimal & Persen sesuai spesifikasi", () => {
+  const codes: Record<string, string> = {
+    "tiu-pecahan-desimal-dan-persen-1": "TIUPECAHAN1JK35",
+    "tiu-pecahan-desimal-dan-persen-2": "TIUPECAHAN2LM78",
+    "tiu-pecahan-desimal-dan-persen-3": "TIUPECAHAN3NP42",
+    "tiu-pecahan-desimal-dan-persen-4": "TIUPECAHAN4QR69",
+    "tiu-pecahan-desimal-dan-persen-5": "TIUPECAHAN5ST84",
+  };
+  for (const [id, code] of Object.entries(codes)) {
+    assert.equal(getPackageAccessCode(id), code);
+    assert.equal(validatePackageAccessCode(id, code), true);
+    assert.equal(validatePackageAccessCode(id, code.toLowerCase()), true);
+    assert.equal(validatePackageAccessCode(id, `  ${code.toLowerCase()}  `), true);
+    assert.equal(validatePackageAccessCode(id, "SALAHKODE88"), false);
+  }
 });
 
 test("kode akses Drill Statistika, Geometri, dan Kombinatorika & Peluang sesuai spesifikasi", () => {

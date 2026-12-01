@@ -25,6 +25,7 @@ import { MINI_TWK_QUESTIONS } from "./mini-twk-content";
 import { MINI_TKP_QUESTIONS } from "./mini-tkp-content";
 import { MINI_TWK_TKP_QUESTIONS } from "./mini-twk-tkp-content";
 import { NASIONALISME_DRILL_QUESTIONS } from "./nasionalisme-drill-content";
+import { PECAHAN_DESIMAL_PERSEN_DRILL_QUESTIONS } from "./pecahan-desimal-persen-drill-content";
 import { PELAYANAN_PUBLIK_DRILL_QUESTIONS } from "./pelayanan-publik-drill-content";
 import { PEMODELAN_MATEMATIKA_DRILL_QUESTIONS } from "./pemodelan-matematika-drill-content";
 import { PERBANDINGAN_DRILL_QUESTIONS } from "./perbandingan-drill-content";
@@ -352,7 +353,7 @@ export const ALL_EXAM_AND_TRYOUT_PACKAGES: ExamPackage[] = [
 
 const DRILL_TOPICS: Record<Category, string[]> = {
   TWK: ["Pancasila", "UUD 1945", "NKRI & Bhinneka", "Pilar Negara", "Nasionalisme", "Integritas", "Bela Negara", "Bahasa Indonesia"],
-  TIU: ["Kemampuan Verbal", "Kemampuan Numerik", "Deret & Pola", "Logika Analitis", "Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang"],
+  TIU: ["Kemampuan Verbal", "Kemampuan Numerik", "Deret & Pola", "Logika Analitis", "Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen"],
   TKP: ["Pelayanan Publik", "Profesionalisme", "Jejaring Kerja", "Teknologi Informasi", "Sosial Budaya"],
 };
 
@@ -365,6 +366,7 @@ const DRILL_PACKAGE_COUNTS: Record<string, number> = {
   "TIU:Aritmatika Sosial": 5,
   "TIU:Perbandingan": 5,
   "TIU:Pemodelan Matematika": 6,
+  "TIU:Pecahan, Desimal & Persen": 5,
   "TKP:Pelayanan Publik": 5,
   "TKP:Profesionalisme": 5,
   "TKP:Jejaring Kerja": 5,
@@ -397,6 +399,7 @@ const drillSource: Question[] = [
   ...STATISTIKA_DRILL_QUESTIONS,
   ...GEOMETRI_DRILL_QUESTIONS,
   ...KOMBINATORIKA_PELUANG_DRILL_QUESTIONS,
+  ...PECAHAN_DESIMAL_PERSEN_DRILL_QUESTIONS,
   ...PELAYANAN_PUBLIK_DRILL_QUESTIONS,
   ...PROFESIONALISME_DRILL_QUESTIONS,
   ...JEJARING_KERJA_DRILL_QUESTIONS,
