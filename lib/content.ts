@@ -355,7 +355,7 @@ export const ALL_EXAM_AND_TRYOUT_PACKAGES: ExamPackage[] = [
 
 const DRILL_TOPICS: Record<Category, string[]> = {
   TWK: ["Pancasila", "UUD 1945", "NKRI & Bhinneka", "Pilar Negara", "Nasionalisme", "Integritas", "Bela Negara", "Bahasa Indonesia"],
-  TIU: ["Kemampuan Verbal", "Kemampuan Numerik", "Deret & Pola", "Logika Analitis", "Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen", "Silogisme", "Penalaran Analitis"],
+  TIU: ["Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen", "Silogisme", "Penalaran Analitis"],
   TKP: ["Pelayanan Publik", "Profesionalisme", "Jejaring Kerja", "Teknologi Informasi", "Sosial Budaya"],
 };
 
@@ -396,7 +396,6 @@ const drillSource: Question[] = [
   ...NASIONALISME_DRILL_QUESTIONS,
   ...INTEGRITAS_DRILL_QUESTIONS,
   ...BELA_NEGARA_DRILL_QUESTIONS,
-  ...[3, 4, 5, 6].flatMap((variant) => makeTiu(`d${variant}`, variant)),
   ...ARITMATIKA_SOSIAL_DRILL_QUESTIONS,
   ...PERBANDINGAN_DRILL_QUESTIONS,
   ...PEMODELAN_MATEMATIKA_DRILL_QUESTIONS,

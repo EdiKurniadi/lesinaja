@@ -57,14 +57,6 @@ export const PACKAGE_ACCESS_CODES: Record<string, string> = {
   "twk-bela-negara-5": "TWKBELANEGARA5TU16",
 
   // === DRILL TIU ===
-  "tiu-kemampuan-verbal-1": "TIUVERBAL1VW59",
-  "tiu-kemampuan-verbal-2": "TIUVERBAL2XY34",
-  "tiu-kemampuan-numerik-1": "TIUNUMERIK1ZA87",
-  "tiu-kemampuan-numerik-2": "TIUNUMERIK2BC41",
-  "tiu-deret-dan-pola-1": "TIUDERETPOLA1DE63",
-  "tiu-deret-dan-pola-2": "TIUDERETPOLA2FG95",
-  "tiu-logika-analitis-1": "TIUANALITIS1HJ28",
-  "tiu-logika-analitis-2": "TIUANALITIS2KL74",
   "tiu-aritmatika-sosial-1": "TIUARITMATIKA1MN72",
   "tiu-aritmatika-sosial-2": "TIUARITMATIKA2PQ38",
   "tiu-aritmatika-sosial-3": "TIUARITMATIKA3RS64",

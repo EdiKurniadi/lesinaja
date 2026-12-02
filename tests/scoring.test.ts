@@ -19,7 +19,7 @@ test("seluruh bank soal memenuhi kontrak konten", () => {
 });
 
 test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah paket terspesifikasi", () => {
-  assert.equal(DRILL_PACKAGES.length, 99);
+  assert.equal(DRILL_PACKAGES.length, 91);
   const groups = new Map<string, typeof DRILL_PACKAGES>();
   for (const drillPackage of DRILL_PACKAGES) {
     assert.equal(drillPackage.questions.length, 10);
@@ -27,7 +27,10 @@ test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah
     const key = `${drillPackage.category}:${drillPackage.topic}`;
     groups.set(key, [...(groups.get(key) ?? []), drillPackage]);
   }
-  assert.equal(groups.size, 26);
+  assert.equal(groups.size, 22);
+  for (const legacyTiuTopic of ["TIU:Kemampuan Verbal", "TIU:Kemampuan Numerik", "TIU:Deret & Pola", "TIU:Logika Analitis"]) {
+    assert.equal(groups.has(legacyTiuTopic), false);
+  }
   assert.equal(groups.get("TWK:Pilar Negara")?.length, 4);
   assert.equal(groups.get("TWK:Bahasa Indonesia")?.length, 4);
   assert.equal(groups.get("TWK:Nasionalisme")?.length, 5);
@@ -53,7 +56,7 @@ test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah
     if (["TWK:Nasionalisme", "TWK:Integritas", "TWK:Bela Negara", "TIU:Aritmatika Sosial", "TIU:Perbandingan", "TIU:Pecahan, Desimal & Persen", "TIU:Silogisme", "TIU:Penalaran Analitis", "TKP:Pelayanan Publik", "TKP:Profesionalisme", "TKP:Jejaring Kerja", "TKP:Teknologi Informasi", "TKP:Sosial Budaya"].includes(topic)) return packages.length === 5;
     return packages.length === 2;
   }));
-  assert.equal(new Set(DRILL_PACKAGES.flatMap((item) => item.questions.map((question) => question.id))).size, 990);
+  assert.equal(new Set(DRILL_PACKAGES.flatMap((item) => item.questions.map((question) => question.id))).size, 910);
 });
 
 for (const { topic, slug } of [

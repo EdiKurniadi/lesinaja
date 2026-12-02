@@ -12,7 +12,7 @@ import { ALL_TRYOUT_PACKAGES, DRILL_PACKAGES } from "../lib/content";
 
 test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
   assert.equal(ALL_TRYOUT_PACKAGES.length, 14);
-  assert.equal(DRILL_PACKAGES.length, 99);
+  assert.equal(DRILL_PACKAGES.length, 91);
 
   for (const pkg of ALL_TRYOUT_PACKAGES) {
     const code = getPackageAccessCode(pkg.id);
@@ -26,7 +26,20 @@ test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
     assert.match(code, /^[A-Z0-9]{5,35}$/, `Format kode ${code} tidak valid`);
   }
 
-  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 113);
+  for (const removedId of [
+    "tiu-kemampuan-verbal-1",
+    "tiu-kemampuan-verbal-2",
+    "tiu-kemampuan-numerik-1",
+    "tiu-kemampuan-numerik-2",
+    "tiu-deret-dan-pola-1",
+    "tiu-deret-dan-pola-2",
+    "tiu-logika-analitis-1",
+    "tiu-logika-analitis-2",
+  ]) {
+    assert.equal(getPackageAccessCode(removedId), undefined);
+  }
+
+  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 105);
 });
 
 test("kode akses Drill Penalaran Analitis sesuai spesifikasi", () => {
