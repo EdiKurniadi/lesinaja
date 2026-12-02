@@ -97,6 +97,11 @@ export const PACKAGE_ACCESS_CODES: Record<string, string> = {
   "tiu-silogisme-3": "TIUSILOGISME3EF29",
   "tiu-silogisme-4": "TIUSILOGISME4GH65",
   "tiu-silogisme-5": "TIUSILOGISME5JK91",
+  "tiu-penalaran-analitis-1": "TIUANALITIK1MN52",
+  "tiu-penalaran-analitis-2": "TIUANALITIK2PQ86",
+  "tiu-penalaran-analitis-3": "TIUANALITIK3RS39",
+  "tiu-penalaran-analitis-4": "TIUANALITIK4TU74",
+  "tiu-penalaran-analitis-5": "TIUANALITIK5VW18",
 
   // === DRILL TKP ===
   "tkp-pelayanan-publik-1": "TKPPELAYANANPUBLIK1MN39",
