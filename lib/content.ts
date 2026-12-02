@@ -31,6 +31,7 @@ import { PEMODELAN_MATEMATIKA_DRILL_QUESTIONS } from "./pemodelan-matematika-dri
 import { PERBANDINGAN_DRILL_QUESTIONS } from "./perbandingan-drill-content";
 import { PILAR_NEGARA_DRILL_QUESTIONS } from "./pilar-negara-drill-content";
 import { PROFESIONALISME_DRILL_QUESTIONS } from "./profesionalisme-drill-content";
+import { SILOGISME_DRILL_QUESTIONS } from "./silogisme-drill-content";
 import { SOSIAL_BUDAYA_DRILL_QUESTIONS } from "./sosial-budaya-drill-content";
 import { STATISTIKA_DRILL_QUESTIONS } from "./statistika-drill-content";
 import { TEKNOLOGI_INFORMASI_DRILL_QUESTIONS } from "./teknologi-informasi-drill-content";
@@ -353,7 +354,7 @@ export const ALL_EXAM_AND_TRYOUT_PACKAGES: ExamPackage[] = [
 
 const DRILL_TOPICS: Record<Category, string[]> = {
   TWK: ["Pancasila", "UUD 1945", "NKRI & Bhinneka", "Pilar Negara", "Nasionalisme", "Integritas", "Bela Negara", "Bahasa Indonesia"],
-  TIU: ["Kemampuan Verbal", "Kemampuan Numerik", "Deret & Pola", "Logika Analitis", "Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen"],
+  TIU: ["Kemampuan Verbal", "Kemampuan Numerik", "Deret & Pola", "Logika Analitis", "Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen", "Silogisme"],
   TKP: ["Pelayanan Publik", "Profesionalisme", "Jejaring Kerja", "Teknologi Informasi", "Sosial Budaya"],
 };
 
@@ -367,6 +368,7 @@ const DRILL_PACKAGE_COUNTS: Record<string, number> = {
   "TIU:Perbandingan": 5,
   "TIU:Pemodelan Matematika": 6,
   "TIU:Pecahan, Desimal & Persen": 5,
+  "TIU:Silogisme": 5,
   "TKP:Pelayanan Publik": 5,
   "TKP:Profesionalisme": 5,
   "TKP:Jejaring Kerja": 5,
@@ -400,6 +402,7 @@ const drillSource: Question[] = [
   ...GEOMETRI_DRILL_QUESTIONS,
   ...KOMBINATORIKA_PELUANG_DRILL_QUESTIONS,
   ...PECAHAN_DESIMAL_PERSEN_DRILL_QUESTIONS,
+  ...SILOGISME_DRILL_QUESTIONS,
   ...PELAYANAN_PUBLIK_DRILL_QUESTIONS,
   ...PROFESIONALISME_DRILL_QUESTIONS,
   ...JEJARING_KERJA_DRILL_QUESTIONS,
