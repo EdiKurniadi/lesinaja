@@ -72,7 +72,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .page-shell { width: min(100% - 24px, 1440px); margin-inline: auto; }
 .text-stroke { color: transparent; -webkit-text-stroke: 2px var(--foreground); }
-.nav-link { display: flex; align-items: center; justify-content: center; min-width: 94px; border-right: 1px solid var(--foreground); padding-inline: 1rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; transition: background-color .15s; }
+.nav-link { display: flex; align-items: center; justify-content: center; min-width: 72px; border-right: 1px solid var(--foreground); padding-inline: .65rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; transition: background-color .15s; }
+@media (min-width: 1280px) { .nav-link { min-width: 94px; padding-inline: 1rem; } }
 .nav-link:hover, .nav-link[aria-current="page"] { background: var(--signal); }
 .action-row { display: flex; flex: 1; min-height: 92px; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--foreground); padding: 1.25rem 1.5rem; font-weight: 800; text-transform: uppercase; }
 .action-row > span { display: flex; align-items: center; gap: .75rem; }

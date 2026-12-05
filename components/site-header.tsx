@@ -16,6 +16,7 @@ import {
 const nav = [
   ["/drill", "Drill"],
   ["/tryout", "Try out"],
+  ["/extra", "Extra"],
   ["/materi", "Materi"],
   ["/les-privat", "Les Privat"],
   ["/game", "Game"],

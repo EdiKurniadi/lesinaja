@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock3, Gamepad2, MapPin, Target } from "lucide-react";
+import { ArrowUpRight, Clock3, Gamepad2, Layers, MapPin, Target } from "lucide-react";
 import { BrandFooter } from "@/components/brand-footer";
 import { SiteHeader } from "@/components/site-header";
 import { HomeProgress } from "@/components/home-progress";
@@ -68,8 +68,12 @@ export default function Home() {
                 <span><Gamepad2 aria-hidden="true" /> Game Hitung Cepat</span>
                 <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
               </Link>
-              <Link className="action-row group border-b-0" href="/materi">
+              <Link className="action-row group" href="/materi">
                 <span><span className="text-2xl font-black">Aa</span> Baca materi</span>
+                <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
+              </Link>
+              <Link className="action-row group border-b-0" href="/extra">
+                <span><Layers aria-hidden="true" /> Bank soal Extra</span>
                 <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
               </Link>
             </div>
