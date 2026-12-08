@@ -19,7 +19,7 @@ test("seluruh bank soal memenuhi kontrak konten", () => {
 });
 
 test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah paket terspesifikasi", () => {
-  assert.equal(DRILL_PACKAGES.length, 91);
+  assert.equal(DRILL_PACKAGES.length, 96);
   const groups = new Map<string, typeof DRILL_PACKAGES>();
   for (const drillPackage of DRILL_PACKAGES) {
     assert.equal(drillPackage.questions.length, 10);
@@ -27,7 +27,7 @@ test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah
     const key = `${drillPackage.category}:${drillPackage.topic}`;
     groups.set(key, [...(groups.get(key) ?? []), drillPackage]);
   }
-  assert.equal(groups.size, 22);
+  assert.equal(groups.size, 23);
   for (const legacyTiuTopic of ["TIU:Kemampuan Verbal", "TIU:Kemampuan Numerik", "TIU:Deret & Pola", "TIU:Logika Analitis"]) {
     assert.equal(groups.has(legacyTiuTopic), false);
   }
@@ -43,6 +43,7 @@ test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah
   assert.equal(groups.get("TIU:Geometri")?.length, 2);
   assert.equal(groups.get("TIU:Kombinatorika & Peluang")?.length, 2);
   assert.equal(groups.get("TIU:Pecahan, Desimal & Persen")?.length, 5);
+  assert.equal(groups.get("TIU:Pola Angka")?.length, 5);
   assert.equal(groups.get("TIU:Silogisme")?.length, 5);
   assert.equal(groups.get("TIU:Penalaran Analitis")?.length, 5);
   assert.equal(groups.get("TKP:Pelayanan Publik")?.length, 5);
@@ -53,16 +54,17 @@ test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah
   assert.ok([...groups.entries()].every(([topic, packages]) => {
     if (["TWK:Pilar Negara", "TWK:Bahasa Indonesia"].includes(topic)) return packages.length === 4;
     if (["TIU:Pemodelan Matematika"].includes(topic)) return packages.length === 6;
-    if (["TWK:Nasionalisme", "TWK:Integritas", "TWK:Bela Negara", "TIU:Aritmatika Sosial", "TIU:Perbandingan", "TIU:Pecahan, Desimal & Persen", "TIU:Silogisme", "TIU:Penalaran Analitis", "TKP:Pelayanan Publik", "TKP:Profesionalisme", "TKP:Jejaring Kerja", "TKP:Teknologi Informasi", "TKP:Sosial Budaya"].includes(topic)) return packages.length === 5;
+    if (["TWK:Nasionalisme", "TWK:Integritas", "TWK:Bela Negara", "TIU:Aritmatika Sosial", "TIU:Perbandingan", "TIU:Pecahan, Desimal & Persen", "TIU:Pola Angka", "TIU:Silogisme", "TIU:Penalaran Analitis", "TKP:Pelayanan Publik", "TKP:Profesionalisme", "TKP:Jejaring Kerja", "TKP:Teknologi Informasi", "TKP:Sosial Budaya"].includes(topic)) return packages.length === 5;
     return packages.length === 2;
   }));
-  assert.equal(new Set(DRILL_PACKAGES.flatMap((item) => item.questions.map((question) => question.id))).size, 910);
+  assert.equal(new Set(DRILL_PACKAGES.flatMap((item) => item.questions.map((question) => question.id))).size, 960);
 });
 
 for (const { topic, slug } of [
   { topic: "Aritmatika Sosial", slug: "aritmatika-sosial" },
   { topic: "Perbandingan", slug: "perbandingan" },
   { topic: "Pecahan, Desimal & Persen", slug: "pecahan-desimal-dan-persen" },
+  { topic: "Pola Angka", slug: "pola-angka" },
   { topic: "Silogisme", slug: "silogisme" },
   { topic: "Penalaran Analitis", slug: "penalaran-analitis" },
 ]) {

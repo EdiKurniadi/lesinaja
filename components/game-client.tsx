@@ -10,7 +10,6 @@ import {
   Gamepad2,
   Heart,
   HelpCircle,
-  Lock,
   Play,
   RotateCcw,
   Trophy,
@@ -44,16 +43,19 @@ import {
   createDefaultAritmatikaStats,
   createDefaultGameStats,
   createDefaultPerbandinganStats,
+  createDefaultPolaAngkaStats,
   createDefaultSisaBagiStats,
   readAritmatikaStats,
   readGameStats,
   readPerbandinganStats,
+  readPolaAngkaStats,
   readSisaBagiStats,
   updateGameStats,
   type GameStats,
 } from "@/lib/game-storage";
 import { AritmatikaGameClient } from "@/components/aritmatika-game-client";
 import { PerbandinganGameClient } from "@/components/perbandingan-game-client";
+import { PolaAngkaGameClient } from "@/components/pola-angka-game-client";
 import { SilogismeGameClient } from "@/components/silogisme-game-client";
 import { SisaBagiGameClient } from "@/components/sisa-bagi-game-client";
 
@@ -64,10 +66,44 @@ interface AnswerHistoryItem {
   timeSpentSec: number;
 }
 
+function getQuestionKindLabel(kind: GameQuestion["kind"]): string {
+  switch (kind) {
+    case "conversion":
+      return "Konversi & Setara";
+    case "operation":
+      return "Operasi Campuran";
+    case "algebra":
+      return "Trik Aljabar";
+    case "power":
+      return "Pangkat & Akar";
+    case "comparison":
+      return "Taksiran & Urutan";
+    default:
+      return "Hitung Cepat";
+  }
+}
+
+function getQuestionKindShortLabel(kind: GameQuestion["kind"]): string {
+  switch (kind) {
+    case "conversion":
+      return "Konversi";
+    case "operation":
+      return "Operasi";
+    case "algebra":
+      return "Trik Aljabar";
+    case "power":
+      return "Pangkat & Akar";
+    case "comparison":
+      return "Taksiran";
+    default:
+      return "Hitung Cepat";
+  }
+}
+
 export function GameClient() {
   // --- Game Selection State ---
   // null = Menampilkan Daftar Game (Katalog); "arena-hitung" = Arena Hitung Cepat; "aritmatika-sosial" = Arena Aritmatika Sosial; "perbandingan" = Arena Perbandingan; "sisa-bagi" = Arena Sisa Bagi 9 & 11
-  const [activeGame, setActiveGame] = useState<"arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi" | null>(null);
+  const [activeGame, setActiveGame] = useState<"arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi" | "pola-angka" | null>(null);
 
   // --- Arena Hitung Cepat State ---
   const [category, setCategory] = useState<GameCategory>("mixed");
@@ -82,6 +118,7 @@ export function GameClient() {
   const [aritmStats, setAritmStats] = useState<GameStats>(createDefaultAritmatikaStats);
   const [propStats, setPropStats] = useState<GameStats>(createDefaultPerbandinganStats);
   const [sisaBagiStats, setSisaBagiStats] = useState<GameStats>(createDefaultSisaBagiStats);
+  const [polaAngkaStats, setPolaAngkaStats] = useState<GameStats>(createDefaultPolaAngkaStats);
 
   // Active match data
   const [questions, setQuestions] = useState<GameQuestion[]>([]);
@@ -109,7 +146,7 @@ export function GameClient() {
     const syncFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       const play = params.get("play");
-      if (play === "arena-hitung" || play === "aritmatika-sosial" || play === "perbandingan" || play === "silogisme" || play === "sisa-bagi") {
+      if (play === "arena-hitung" || play === "aritmatika-sosial" || play === "perbandingan" || play === "silogisme" || play === "sisa-bagi" || play === "pola-angka") {
         setActiveGame(play);
       } else {
         setActiveGame(null);
@@ -122,6 +159,7 @@ export function GameClient() {
       setAritmStats(readAritmatikaStats());
       setPropStats(readPerbandinganStats());
       setSisaBagiStats(readSisaBagiStats());
+      setPolaAngkaStats(readPolaAngkaStats());
       setSoundOn(isSoundEnabled());
     }, 0);
 
@@ -132,7 +170,7 @@ export function GameClient() {
     };
   }, []);
 
-  const openGame = (gameId: "arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi") => {
+  const openGame = (gameId: "arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi" | "pola-angka") => {
     setActiveGame(gameId);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
@@ -148,6 +186,7 @@ export function GameClient() {
     setAritmStats(readAritmatikaStats());
     setPropStats(readPerbandinganStats());
     setSisaBagiStats(readSisaBagiStats());
+    setPolaAngkaStats(readPolaAngkaStats());
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       url.searchParams.delete("play");
@@ -163,7 +202,7 @@ export function GameClient() {
 
   // Background Music untuk Arena Hitung Cepat
   useEffect(() => {
-    if (gameState === "playing" && activeGame === null && soundOn) {
+    if (gameState === "playing" && activeGame === "arena-hitung" && soundOn) {
       startBackgroundMusic("hitung");
     } else {
       stopBackgroundMusic();
@@ -185,9 +224,9 @@ export function GameClient() {
       initialQuestions = generateQuestionSet(category, fixedCount);
     } else {
       initialQuestions = [
-        generateQuestion(category),
-        generateQuestion(category),
-        generateQuestion(category),
+        generateQuestion(category, 1),
+        generateQuestion(category, 2),
+        generateQuestion(category, 3),
       ];
     }
 
@@ -253,7 +292,7 @@ export function GameClient() {
       questionStartTimeRef.current = Date.now();
     } else {
       const nextIdx = currentIndex + 1;
-      setQuestions((prev) => [...prev, generateQuestion(category)]);
+      setQuestions((prev) => [...prev, generateQuestion(category, nextIdx + 1)]);
       setCurrentIndex(nextIdx);
 
       const nextLimitSec = getSurvivalTimeLimit(nextIdx + 1);
@@ -486,7 +525,7 @@ export function GameClient() {
             <div className="flex items-center gap-2">
               <Gamepad2 className="size-5 text-brand-blue" />
               <span className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
-                5 Game Tersedia · 1 Game Segera Hadir
+                6 Game Tersedia
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
@@ -501,6 +540,9 @@ export function GameClient() {
               </span>
               <span className="text-muted-foreground">
                 Sisa Bagi: <strong className="text-violet-700" suppressHydrationWarning>{sisaBagiStats.survivalHighScore} PTS</strong>
+              </span>
+              <span className="text-muted-foreground">
+                Pola Angka: <strong className="text-amber-700" suppressHydrationWarning>{polaAngkaStats.survivalHighScore} PTS</strong>
               </span>
             </div>
           </div>
@@ -524,10 +566,10 @@ export function GameClient() {
                     Arena Hitung Cepat
                   </h3>
                   <p className="font-mono text-xs font-bold text-muted-foreground">
-                    Pecahan, Desimal & Persen
+                    Pecahan, Aljabar Kilat, Pangkat &amp; Taksiran
                   </p>
                   <p className="text-sm text-foreground/90 leading-relaxed">
-                    Latih kecepatan refleks menaksir pecahan istimewa, konversi desimal/persen, dan operasi coret hitung cepat. Tersedia mode Survival 3 Nyawa dengan timer dinamis atau mode sprint 5, 10, 20 soal.
+                    Latih refleks mental math TIU secara variatif: konversi pecahan-desimal-persen, operasi campuran &amp; trik coret, identitas aljabar (a²−b², distributif, kali cepat), akar-pangkat, hingga taksiran &amp; perbandingan P vs Q.
                   </p>
                 </div>
               </div>
@@ -697,35 +739,47 @@ export function GameClient() {
               </div>
             </div>
 
-            {/* GAME 6: POLA ANGKA RAHASIA (COMING SOON) */}
-            <div className="border-2 border-black bg-warm-white/60 p-6 sm:p-7 shadow-[4px_4px_0_#10100f] flex flex-col justify-between space-y-6 opacity-85">
+            {/* GAME 6: POLA ANGKA RAHASIA (ACTIVE) */}
+            <div className="border-2 border-black bg-card p-6 sm:p-7 shadow-[6px_6px_0_#10100f] flex flex-col justify-between space-y-6 relative overflow-hidden group hover:translate-x-0.5 hover:translate-y-0.5 transition-transform">
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2 border-b-2 border-black/30 pb-3">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs font-black uppercase border border-black/40 bg-neutral-200 text-neutral-700">
-                    <Lock className="size-3" /> Segera Hadir
+                <div className="flex items-center justify-between gap-2 border-b-2 border-black pb-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs font-black uppercase border border-black bg-amber-300 text-black">
+                    <Zap className="size-3.5 fill-current text-amber-950" /> Siap Dimainkan
                   </span>
-                  <span className="font-mono text-xs font-bold text-muted-foreground uppercase">
+                  <span className="font-mono text-xs font-bold text-amber-700 uppercase">
                     TIU Pola Numerik
                   </span>
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-2xl font-black uppercase tracking-tight text-neutral-800">
+                  <h3 className="text-2xl font-black uppercase tracking-tight">
                     Pola Angka Rahasia
                   </h3>
                   <p className="font-mono text-xs font-bold text-muted-foreground">
-                    Deret, Pola Tabel & Suku ke-n
+                    Deret, Pola Tabel &amp; Suku ke-n
                   </p>
-                  <p className="text-sm text-neutral-600 leading-relaxed">
-                    Tebak angka berikutnya pada pola loncat, deret Fibonacci, pola tabel angka/matriks, dan pola rumus suku ke-n secepat kilat.
+                  <p className="text-sm text-foreground/90 leading-relaxed">
+                    Tebak angka tersembunyi pada <strong>pola matriks horizontal &amp; vertikal</strong>, tabel <strong>Suku ke-n</strong> &amp; <strong>kode 3-digit</strong>, serta <strong>deret loncat &amp; Fibonacci</strong> secepat kilat!
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t-2 border-black/20 flex items-center justify-between">
-                <span className="font-mono text-xs text-muted-foreground">Dalam Pengembangan</span>
-                <Button disabled variant="outline" className="border-2 border-black/40 font-mono text-xs font-bold uppercase">
-                  Segera Hadir
+              <div className="pt-4 border-t-2 border-black/20 flex flex-wrap items-center justify-between gap-3">
+                <div className="font-mono text-xs">
+                  <span className="text-muted-foreground">Rekor: </span>
+                  <span className="font-black text-amber-700" suppressHydrationWarning>{polaAngkaStats.survivalHighScore} PTS</span>
+                  {polaAngkaStats.survivalBestStreak > 0 && (
+                    <span className="text-amber-600 ml-1 font-bold" suppressHydrationWarning>
+                      ({polaAngkaStats.survivalBestStreak}x 🔥)
+                    </span>
+                  )}
+                </div>
+
+                <Button
+                  onClick={() => openGame("pola-angka")}
+                  className="h-11 px-5 border-2 border-black bg-amber-600 hover:bg-amber-700 text-white font-mono text-xs font-black uppercase tracking-wider shadow-[3px_3px_0_#10100f]"
+                >
+                  Mainkan <ArrowRight className="size-3.5 ml-1" />
                 </Button>
               </div>
             </div>
@@ -743,6 +797,16 @@ export function GameClient() {
   if (activeGame === "sisa-bagi") {
     return (
       <SisaBagiGameClient
+        onBack={closeGame}
+        soundOn={soundOn}
+        onToggleSound={toggleSound}
+      />
+    );
+  }
+
+  if (activeGame === "pola-angka") {
+    return (
+      <PolaAngkaGameClient
         onBack={closeGame}
         soundOn={soundOn}
         onToggleSound={toggleSound}
@@ -780,7 +844,7 @@ export function GameClient() {
     <PageFrame
       eyebrow="Game & Refleks TIU"
       title="ARENA HITUNG."
-      description="Latih refleks fondasi perhitungan pecahan, desimal, dan persen untuk menaklukkan soal TIU SKD CPNS tanpa cakar-cakar lama."
+      description="Latih refleks hitung cepat TIU SKD CPNS: konversi pecahan istimewa, operasi campuran, trik aljabar, pangkat-akar, serta taksiran cepat."
       showHeader={gameState === "lobby"}
     >
       <div className="bg-background text-foreground">
@@ -826,11 +890,14 @@ export function GameClient() {
                     Langkah 1
                   </span>
                   <h3 className="text-2xl font-black uppercase tracking-tight">Pilih Materi Soal</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 font-mono text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 font-mono text-xs">
                     {[
-                      { id: "mixed", label: "Campuran", desc: "Konversi + Operasi" },
-                      { id: "conversion", label: "Konversi", desc: "Pecahan ↔ Desimal" },
-                      { id: "operation", label: "Operasi", desc: "Hitung Cepat Antar Nilai" },
+                      { id: "mixed", label: "Campuran", desc: "Semua 5 Tipe Soal" },
+                      { id: "conversion", label: "Konversi", desc: "Pecahan ↔ Desimal ↔ %" },
+                      { id: "operation", label: "Operasi", desc: "Campuran, Coret & Kurung" },
+                      { id: "algebra", label: "Trik Aljabar", desc: "a²−b², Faktor & Kali Cepat" },
+                      { id: "power", label: "Pangkat & Akar", desc: "Kuadrat, Akar & Eksponen" },
+                      { id: "comparison", label: "Taksiran", desc: "Bandingkan, P vs Q & Rata²" },
                     ].map((item) => (
                       <button
                         key={item.id}
@@ -843,7 +910,7 @@ export function GameClient() {
                         }`}
                       >
                         <span className="font-black text-sm">{item.label}</span>
-                        <span className="text-xs sm:text-[10px] text-muted-foreground mt-0.5 sm:mt-1">{item.desc}</span>
+                        <span className="text-[11px] sm:text-[10px] text-muted-foreground mt-0.5 sm:mt-1 leading-snug">{item.desc}</span>
                       </button>
                     ))}
                   </div>
@@ -1137,12 +1204,20 @@ export function GameClient() {
             <div className="border-2 border-black bg-card p-6 sm:p-10 shadow-[6px_6px_0_#10100f] text-center space-y-6">
               <div className="flex justify-center">
                 <span className="font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 border border-black bg-signal text-black">
-                  {currentQuestion.kind === "conversion" ? "Konversi Nilai" : "Operasi Cepat"}
+                  {getQuestionKindLabel(currentQuestion.kind)}
                 </span>
               </div>
 
               <div className="py-2">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
+                <h2
+                  className={`${
+                    currentQuestion.prompt.length > 42
+                      ? "text-xl sm:text-2xl md:text-3xl"
+                      : currentQuestion.prompt.length > 22
+                        ? "text-2xl sm:text-3xl md:text-4xl"
+                        : "text-3xl sm:text-4xl md:text-5xl"
+                  } font-black tracking-tight leading-tight`}
+                >
                   <MathText text={currentQuestion.prompt} />
                 </h2>
                 {currentQuestion.subtext && (
@@ -1176,11 +1251,11 @@ export function GameClient() {
                       onClick={() => handleAnswer(option)}
                       className={`min-h-16 p-4 border-2 border-black text-left flex items-center justify-between font-mono transition-transform active:scale-[0.98] ${btnStyle}`}
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="size-7 rounded-none border border-black bg-black text-white flex items-center justify-center font-bold text-xs">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="size-7 shrink-0 rounded-none border border-black bg-black text-white flex items-center justify-center font-bold text-xs">
                           {keyLetter}
                         </span>
-                        <span className="text-xl sm:text-2xl font-black">
+                        <span className={`${option.length > 10 ? "text-base sm:text-lg" : "text-xl sm:text-2xl"} font-black leading-snug`}>
                           <MathText text={option} />
                         </span>
                       </div>
@@ -1350,7 +1425,7 @@ export function GameClient() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/20 pb-2">
                         <span className="font-mono text-xs font-bold uppercase">
-                          Soal #{idx + 1} · {item.question.kind === "conversion" ? "Konversi" : "Operasi"}
+                          Soal #{idx + 1} · {getQuestionKindShortLabel(item.question.kind)}
                         </span>
                         <div className="flex items-center gap-2 font-mono text-xs">
                           <span className="text-muted-foreground">{item.timeSpentSec} detik</span>

@@ -31,6 +31,7 @@ import { PEMODELAN_MATEMATIKA_DRILL_QUESTIONS } from "./pemodelan-matematika-dri
 import { PENALARAN_ANALITIS_DRILL_QUESTIONS } from "./penalaran-analitis-drill-content";
 import { PERBANDINGAN_DRILL_QUESTIONS } from "./perbandingan-drill-content";
 import { PILAR_NEGARA_DRILL_QUESTIONS } from "./pilar-negara-drill-content";
+import { POLA_ANGKA_DRILL_QUESTIONS } from "./pola-angka-drill-content";
 import { PROFESIONALISME_DRILL_QUESTIONS } from "./profesionalisme-drill-content";
 import { SILOGISME_DRILL_QUESTIONS } from "./silogisme-drill-content";
 import { SOSIAL_BUDAYA_DRILL_QUESTIONS } from "./sosial-budaya-drill-content";
@@ -355,7 +356,7 @@ export const ALL_EXAM_AND_TRYOUT_PACKAGES: ExamPackage[] = [
 
 const DRILL_TOPICS: Record<Category, string[]> = {
   TWK: ["Pancasila", "UUD 1945", "NKRI & Bhinneka", "Pilar Negara", "Nasionalisme", "Integritas", "Bela Negara", "Bahasa Indonesia"],
-  TIU: ["Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen", "Silogisme", "Penalaran Analitis"],
+  TIU: ["Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen", "Pola Angka", "Silogisme", "Penalaran Analitis"],
   TKP: ["Pelayanan Publik", "Profesionalisme", "Jejaring Kerja", "Teknologi Informasi", "Sosial Budaya"],
 };
 
@@ -369,6 +370,7 @@ const DRILL_PACKAGE_COUNTS: Record<string, number> = {
   "TIU:Perbandingan": 5,
   "TIU:Pemodelan Matematika": 6,
   "TIU:Pecahan, Desimal & Persen": 5,
+  "TIU:Pola Angka": 5,
   "TIU:Silogisme": 5,
   "TIU:Penalaran Analitis": 5,
   "TKP:Pelayanan Publik": 5,
@@ -403,6 +405,7 @@ const drillSource: Question[] = [
   ...GEOMETRI_DRILL_QUESTIONS,
   ...KOMBINATORIKA_PELUANG_DRILL_QUESTIONS,
   ...PECAHAN_DESIMAL_PERSEN_DRILL_QUESTIONS,
+  ...POLA_ANGKA_DRILL_QUESTIONS,
   ...SILOGISME_DRILL_QUESTIONS,
   ...PENALARAN_ANALITIS_DRILL_QUESTIONS,
   ...PELAYANAN_PUBLIK_DRILL_QUESTIONS,

@@ -718,6 +718,13 @@ export function ExtraClient() {
       }
     : { ALL: 0, TWK: 0, TIU: 0, TKP: 0 };
 
+  const tryoutWithKeyCount = catalog
+    ? catalog.packages.filter((p) => p.kind === "tryout" && p.hasAnswerKey).length
+    : 0;
+  const tryoutPracticeCount = catalog
+    ? catalog.stats.tryoutCount - tryoutWithKeyCount
+    : 0;
+
   const activeSession = extraState.activeSession;
   const activeSessionAnswered = activeSession ? Object.keys(activeSession.answers).length : 0;
 
@@ -1004,11 +1011,8 @@ export function ExtraClient() {
                 {(
                   [
                     ["all", "Semua Paket"],
-                    ["with-key", `Ada Kunci + Bahas (${catalog.stats.withAnswerKeyCount})`],
-                    [
-                      "practice",
-                      `Mode Mandiri (${catalog.stats.tryoutCount - catalog.stats.withAnswerKeyCount})`,
-                    ],
+                    ["with-key", `Ada Kunci + Bahas (${tryoutWithKeyCount})`],
+                    ["practice", `Mode Mandiri (${tryoutPracticeCount})`],
                   ] as const
                 ).map(([val, label]) => (
                   <button
