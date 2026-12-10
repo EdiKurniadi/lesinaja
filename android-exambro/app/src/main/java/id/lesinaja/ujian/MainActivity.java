@@ -2,7 +2,6 @@ package id.lesinaja.ujian;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.ActivityManager;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -442,18 +441,6 @@ public class MainActivity extends Activity {
         );
     }
 
-    private boolean isInLockTaskMode() {
-        try {
-            ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-            if (am == null) {
-                return false;
-            }
-            return am.getLockTaskModeState() != ActivityManager.LOCK_TASK_MODE_NONE;
-        } catch (Throwable ignored) {
-            return false;
-        }
-    }
-
     private void enforceMaxAlarmVolume() {
         try {
             AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
@@ -596,16 +583,7 @@ public class MainActivity extends Activity {
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
                 return;
             }
-            activity.runOnUiThread(() -> {
-                activity.applyImmersiveFullscreen();
-                if (!activity.isInLockTaskMode()) {
-                    try {
-                        activity.startLockTask();
-                    } catch (Throwable ignored) {
-                        // aman diabaikan bila sistem menolak
-                    }
-                }
-            });
+            activity.runOnUiThread(activity::applyImmersiveFullscreen);
         }
 
         @JavascriptInterface
@@ -617,13 +595,6 @@ public class MainActivity extends Activity {
             activity.runOnUiThread(() -> {
                 activity.alarmActive = false;
                 activity.handler.removeCallbacks(activity.alarmEnforcer);
-                if (activity.isInLockTaskMode()) {
-                    try {
-                        activity.stopLockTask();
-                    } catch (Throwable ignored) {
-                        // aman diabaikan
-                    }
-                }
                 activity.applyImmersiveFullscreen();
             });
         }

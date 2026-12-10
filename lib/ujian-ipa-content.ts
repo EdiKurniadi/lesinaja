@@ -631,5 +631,5 @@ export const UJIAN_IPA_PACKAGE: ExamPackage = {
   description:
     "40 soal IPAS Kelas 10 mencakup ekosistem, ciri dan adaptasi makhluk hidup, pencemaran lingkungan, serta tata surya.",
   questions: UJIAN_IPA_QUESTIONS,
-  durationMinutes: 60,
+  durationMinutes: 90,
 };

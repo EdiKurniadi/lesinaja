@@ -227,7 +227,7 @@ test("buildSubmissionFilename menghasilkan format nama file sesuai spesifikasi",
 });
 
 test("paket ujian IPAS Kelas 10 memakai kode mulai rotasi 5 menit tanpa pilihan paket", () => {
-  assert.equal(UJIAN_PACKAGES.length, 1);
+  assert.equal(UJIAN_PACKAGES.length, 3);
   const pkgId = "ujian-ipa-ekosistem-tata-surya";
   const pkg = getPackage(pkgId);
   const reviewPkg = getPackageForReview(pkgId);
@@ -235,7 +235,7 @@ test("paket ujian IPAS Kelas 10 memakai kode mulai rotasi 5 menit tanpa pilihan 
   assert.ok(reviewPkg);
   assert.equal(pkg.title, "IPAS Kelas 10");
   assert.equal(pkg.questions.length, 40);
-  assert.equal(pkg.durationMinutes, 60);
+  assert.equal(pkg.durationMinutes, 90);
 
   // Setiap soal memiliki tepat 5 pilihan dan 1 kunci jawaban bernilai 5
   for (const q of pkg.questions) {

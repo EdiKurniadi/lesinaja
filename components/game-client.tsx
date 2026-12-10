@@ -41,11 +41,13 @@ import {
 } from "@/lib/game-sound";
 import {
   createDefaultAritmatikaStats,
+  createDefaultFiguralStats,
   createDefaultGameStats,
   createDefaultPerbandinganStats,
   createDefaultPolaAngkaStats,
   createDefaultSisaBagiStats,
   readAritmatikaStats,
+  readFiguralStats,
   readGameStats,
   readPerbandinganStats,
   readPolaAngkaStats,
@@ -54,6 +56,7 @@ import {
   type GameStats,
 } from "@/lib/game-storage";
 import { AritmatikaGameClient } from "@/components/aritmatika-game-client";
+import { FiguralGameClient } from "@/components/figural-game-client";
 import { PerbandinganGameClient } from "@/components/perbandingan-game-client";
 import { PolaAngkaGameClient } from "@/components/pola-angka-game-client";
 import { SilogismeGameClient } from "@/components/silogisme-game-client";
@@ -103,7 +106,7 @@ function getQuestionKindShortLabel(kind: GameQuestion["kind"]): string {
 export function GameClient() {
   // --- Game Selection State ---
   // null = Menampilkan Daftar Game (Katalog); "arena-hitung" = Arena Hitung Cepat; "aritmatika-sosial" = Arena Aritmatika Sosial; "perbandingan" = Arena Perbandingan; "sisa-bagi" = Arena Sisa Bagi 9 & 11
-  const [activeGame, setActiveGame] = useState<"arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi" | "pola-angka" | null>(null);
+  const [activeGame, setActiveGame] = useState<"arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi" | "pola-angka" | "figural" | null>(null);
 
   // --- Arena Hitung Cepat State ---
   const [category, setCategory] = useState<GameCategory>("mixed");
@@ -119,6 +122,7 @@ export function GameClient() {
   const [propStats, setPropStats] = useState<GameStats>(createDefaultPerbandinganStats);
   const [sisaBagiStats, setSisaBagiStats] = useState<GameStats>(createDefaultSisaBagiStats);
   const [polaAngkaStats, setPolaAngkaStats] = useState<GameStats>(createDefaultPolaAngkaStats);
+  const [figuralStats, setFiguralStats] = useState<GameStats>(createDefaultFiguralStats);
 
   // Active match data
   const [questions, setQuestions] = useState<GameQuestion[]>([]);
@@ -146,7 +150,7 @@ export function GameClient() {
     const syncFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       const play = params.get("play");
-      if (play === "arena-hitung" || play === "aritmatika-sosial" || play === "perbandingan" || play === "silogisme" || play === "sisa-bagi" || play === "pola-angka") {
+      if (play === "arena-hitung" || play === "aritmatika-sosial" || play === "perbandingan" || play === "silogisme" || play === "sisa-bagi" || play === "pola-angka" || play === "figural") {
         setActiveGame(play);
       } else {
         setActiveGame(null);
@@ -160,6 +164,7 @@ export function GameClient() {
       setPropStats(readPerbandinganStats());
       setSisaBagiStats(readSisaBagiStats());
       setPolaAngkaStats(readPolaAngkaStats());
+      setFiguralStats(readFiguralStats());
       setSoundOn(isSoundEnabled());
     }, 0);
 
@@ -170,7 +175,7 @@ export function GameClient() {
     };
   }, []);
 
-  const openGame = (gameId: "arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi" | "pola-angka") => {
+  const openGame = (gameId: "arena-hitung" | "aritmatika-sosial" | "perbandingan" | "silogisme" | "sisa-bagi" | "pola-angka" | "figural") => {
     setActiveGame(gameId);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
@@ -187,6 +192,7 @@ export function GameClient() {
     setPropStats(readPerbandinganStats());
     setSisaBagiStats(readSisaBagiStats());
     setPolaAngkaStats(readPolaAngkaStats());
+    setFiguralStats(readFiguralStats());
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
       url.searchParams.delete("play");
@@ -525,7 +531,7 @@ export function GameClient() {
             <div className="flex items-center gap-2">
               <Gamepad2 className="size-5 text-brand-blue" />
               <span className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
-                6 Game Tersedia
+                7 Game Tersedia
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
@@ -543,6 +549,9 @@ export function GameClient() {
               </span>
               <span className="text-muted-foreground">
                 Pola Angka: <strong className="text-amber-700" suppressHydrationWarning>{polaAngkaStats.survivalHighScore} PTS</strong>
+              </span>
+              <span className="text-muted-foreground">
+                Figural: <strong className="text-purple-700" suppressHydrationWarning>{figuralStats.survivalHighScore} PTS</strong>
               </span>
             </div>
           </div>
@@ -783,6 +792,51 @@ export function GameClient() {
                 </Button>
               </div>
             </div>
+
+            {/* GAME 7: ARENA FIGURAL (ACTIVE) */}
+            <div className="border-2 border-black bg-card p-6 sm:p-7 shadow-[6px_6px_0_#10100f] flex flex-col justify-between space-y-6 relative overflow-hidden group hover:translate-x-0.5 hover:translate-y-0.5 transition-transform md:col-span-2">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2 border-b-2 border-black pb-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs font-black uppercase border border-black bg-purple-300 text-black">
+                    <Zap className="size-3.5 fill-current text-purple-950" /> Baru • 45 Template
+                  </span>
+                  <span className="font-mono text-xs font-bold text-purple-700 uppercase">
+                    TIU Penalaran Figural
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="text-2xl font-black uppercase tracking-tight">
+                    Arena Figural
+                  </h3>
+                  <p className="font-mono text-xs font-bold text-muted-foreground">
+                    Analogi, Serial, Matriks 3×3 + Petunjuk &amp; Animasi Pembahasan
+                  </p>
+                  <p className="text-sm text-foreground/90 leading-relaxed">
+                    Soal figural ter-generate otomatis tanpa batas dari <strong>45 template</strong> (15 SKD Mudah, 15 Sedang, 15 HOTS). Dilengkapi tombol <strong>Minta Petunjuk</strong> sebelum menjawab dan <strong>Animasi Pembahasan interaktif</strong> setiap setelah soal!
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t-2 border-black/20 flex flex-wrap items-center justify-between gap-3">
+                <div className="font-mono text-xs">
+                  <span className="text-muted-foreground">Rekor: </span>
+                  <span className="font-black text-purple-700" suppressHydrationWarning>{figuralStats.survivalHighScore} PTS</span>
+                  {figuralStats.survivalBestStreak > 0 && (
+                    <span className="text-amber-600 ml-1 font-bold" suppressHydrationWarning>
+                      ({figuralStats.survivalBestStreak}x 🔥)
+                    </span>
+                  )}
+                </div>
+
+                <Button
+                  onClick={() => openGame("figural")}
+                  className="h-11 px-5 border-2 border-black bg-purple-700 hover:bg-purple-800 text-white font-mono text-xs font-black uppercase tracking-wider shadow-[3px_3px_0_#10100f]"
+                >
+                  Mainkan <ArrowRight className="size-3.5 ml-1" />
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </PageFrame>
@@ -807,6 +861,16 @@ export function GameClient() {
   if (activeGame === "pola-angka") {
     return (
       <PolaAngkaGameClient
+        onBack={closeGame}
+        soundOn={soundOn}
+        onToggleSound={toggleSound}
+      />
+    );
+  }
+
+  if (activeGame === "figural") {
+    return (
+      <FiguralGameClient
         onBack={closeGame}
         soundOn={soundOn}
         onToggleSound={toggleSound}
