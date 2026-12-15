@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { PageFrame } from "@/components/page-frame";
-import { validatePackageAccessCode } from "@/lib/access-codes";
+import { getUnlockedPackageIdsForAccessCode } from "@/lib/access-codes";
 import { DRILL_PACKAGES, categoryTopics, getDrillPackage, getQuestion } from "@/lib/content";
 import { bestScore, choiceScore, updateDrillStat } from "@/lib/scoring";
 import { clearSessionOpen, markSessionOpen, shouldOpenSession } from "@/lib/session-navigation";
@@ -141,17 +141,17 @@ export function DrillClient() {
 
   async function handleConfirmDrillCode() {
     if (!pendingDrillPackage) return;
-    const isValid = validatePackageAccessCode(pendingDrillPackage.id, drillAccessCodeInput);
-    if (!isValid) {
+    const unlockedIds = getUnlockedPackageIdsForAccessCode(pendingDrillPackage.id, drillAccessCodeInput);
+    if (unlockedIds.length === 0) {
       setDrillAccessCodeError("Kode akses tidak valid. Silakan periksa kembali.");
       return;
     }
     updateLearningState((learning) => {
       const currentUnlocked = learning.unlockedPackages ?? [];
-      if (!currentUnlocked.includes(pendingDrillPackage.id)) {
-        return { ...learning, unlockedPackages: [...currentUnlocked, pendingDrillPackage.id] };
-      }
-      return learning;
+      return {
+        ...learning,
+        unlockedPackages: Array.from(new Set([...currentUnlocked, ...unlockedIds])),
+      };
     });
     const target = pendingDrillPackage;
     setPendingDrillPackage(null);

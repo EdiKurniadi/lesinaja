@@ -1,9 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  BUNDLE_ACCESS_CODES,
   MASTER_ACCESS_CODES,
   PACKAGE_ACCESS_CODES,
+  getBundlePackageIds,
   getPackageAccessCode,
+  getUnlockedPackageIdsForAccessCode,
   isMasterAccessCode,
   normalizeAccessCode,
   validatePackageAccessCode,
@@ -293,4 +296,50 @@ test("normalisasi kode akses menangani huruf kecil dan spasi", () => {
   assert.equal(normalizeAccessCode("  mttwknipsquad  "), "MTTWKNIPSQUAD");
   assert.equal(validatePackageAccessCode("mini-twk-kebangsaan", " mttwknipsquad "), true);
   assert.equal(validatePackageAccessCode("mini-twk-kebangsaan", "SALAHKODE"), false);
+});
+
+test("kode bundle MOGAJADIPNS membuka Try Out SKD Paket 1 dan seluruh Drill TIU", () => {
+  assert.equal(isMasterAccessCode("MOGAJADIPNS"), false);
+
+  const tiuDrillIds = DRILL_PACKAGES
+    .filter((pkg) => pkg.category === "TIU")
+    .map((pkg) => pkg.id);
+  const expectedBundleIds = ["tryout-new-casn-1", ...tiuDrillIds];
+
+  assert.equal(tiuDrillIds.length, 42);
+  assert.equal(expectedBundleIds.length, 43);
+  assert.deepEqual(BUNDLE_ACCESS_CODES.MOGAJADIPNS, expectedBundleIds);
+  assert.deepEqual(getBundlePackageIds("  moga jadi pns  "), expectedBundleIds);
+
+  for (const id of expectedBundleIds) {
+    assert.equal(validatePackageAccessCode(id, "MOGAJADIPNS"), true);
+    assert.equal(validatePackageAccessCode(id, "mogajadipns"), true);
+    assert.equal(validatePackageAccessCode(id, "  moga jadi pns  "), true);
+  }
+
+  for (const excludedId of [
+    "tryout-new-casn-2",
+    "mini-tiu-new-casn",
+    "twk-pancasila-1",
+    "tkp-pelayanan-publik-1",
+    "ujian-ipa-ekosistem-tata-surya",
+  ]) {
+    assert.equal(validatePackageAccessCode(excludedId, "MOGAJADIPNS"), false);
+    assert.deepEqual(getUnlockedPackageIdsForAccessCode(excludedId, "MOGAJADIPNS"), []);
+  }
+
+  assert.deepEqual(
+    getUnlockedPackageIdsForAccessCode("tryout-new-casn-1", "MOGAJADIPNS"),
+    expectedBundleIds,
+  );
+  assert.deepEqual(
+    getUnlockedPackageIdsForAccessCode("tiu-pola-angka-1", "mogajadipns"),
+    expectedBundleIds,
+  );
+  assert.deepEqual(
+    getUnlockedPackageIdsForAccessCode("tryout-new-casn-1", "TOCASN1NIPSQUAD"),
+    ["tryout-new-casn-1"],
+  );
+  assert.equal(validatePackageAccessCode("tryout-new-casn-1", "TOCASN1NIPSQUAD"), true);
+  assert.equal(validatePackageAccessCode("tiu-pola-angka-1", "TIUPOLAANGKA1AB48"), true);
 });

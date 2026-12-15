@@ -132,6 +132,13 @@ export const UJIAN_PACKAGE_ACCESS_CODES: Record<string, string> = {
   "ujian-ipa-ekosistem-tata-surya": "UJIANIPA2026",
 };
 
+export const BUNDLE_ACCESS_CODES: Record<string, string[]> = {
+  MOGAJADIPNS: [
+    "tryout-new-casn-1",
+    ...Object.keys(PACKAGE_ACCESS_CODES).filter((packageId) => packageId.startsWith("tiu-")),
+  ],
+};
+
 export function normalizeAccessCode(input: string): string {
   return input.trim().replace(/\s+/g, "").toUpperCase();
 }
@@ -139,6 +146,12 @@ export function normalizeAccessCode(input: string): string {
 export function isMasterAccessCode(input: string): boolean {
   const normalized = normalizeAccessCode(input);
   return MASTER_ACCESS_CODES.includes(normalized);
+}
+
+export function getBundlePackageIds(input: string): string[] {
+  const normalized = normalizeAccessCode(input);
+  if (!normalized) return [];
+  return BUNDLE_ACCESS_CODES[normalized] ?? [];
 }
 
 export function getPackageAccessCode(packageId: string): string | undefined {
@@ -151,6 +164,16 @@ export function validatePackageAccessCode(packageId: string, input: string): boo
   const normalized = normalizeAccessCode(input);
   if (!normalized) return false;
   if (isMasterAccessCode(normalized)) return true;
+  if (getBundlePackageIds(normalized).includes(packageId)) return true;
   const expected = getPackageAccessCode(packageId);
   return Boolean(expected && normalized === expected);
+}
+
+export function getUnlockedPackageIdsForAccessCode(packageId: string, input: string): string[] {
+  if (!validatePackageAccessCode(packageId, input)) return [];
+  const bundleIds = getBundlePackageIds(input);
+  if (bundleIds.includes(packageId)) {
+    return Array.from(new Set(bundleIds));
+  }
+  return [packageId];
 }

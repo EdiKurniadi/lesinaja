@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Bookmark, Check, Clock3, Key, Lock, Play, X } from "lucide-react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { validatePackageAccessCode } from "@/lib/access-codes";
+import { getUnlockedPackageIdsForAccessCode } from "@/lib/access-codes";
 import { EXAM_PACKAGES, MINI_TRYOUT_PACKAGES, getPackage, getPackageForReview, getQuestion } from "@/lib/content";
 import { CATEGORIES, EXAM_RULES } from "@/lib/exam-rules";
 import { bestScore, scoreAttempt } from "@/lib/scoring";
@@ -201,13 +201,14 @@ export function TryoutClient() {
       await start(pendingPackage.id);
       return;
     }
-    if (!validatePackageAccessCode(pendingPackage.id, accessCodeInput)) {
+    const unlockedIds = getUnlockedPackageIdsForAccessCode(pendingPackage.id, accessCodeInput);
+    if (unlockedIds.length === 0) {
       setAccessCodeError("Kode akses tidak valid. Silakan periksa kembali.");
       return;
     }
     updateLearningState((learning) => ({
       ...learning,
-      unlockedPackages: Array.from(new Set([...(learning.unlockedPackages ?? []), pendingPackage.id])),
+      unlockedPackages: Array.from(new Set([...(learning.unlockedPackages ?? []), ...unlockedIds])),
     }));
     await start(pendingPackage.id);
   }
