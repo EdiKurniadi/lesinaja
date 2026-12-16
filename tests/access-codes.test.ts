@@ -15,7 +15,7 @@ import { ALL_TRYOUT_PACKAGES, DRILL_PACKAGES } from "../lib/content";
 
 test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
   assert.equal(ALL_TRYOUT_PACKAGES.length, 14);
-  assert.equal(DRILL_PACKAGES.length, 96);
+  assert.equal(DRILL_PACKAGES.length, 97);
 
   for (const pkg of ALL_TRYOUT_PACKAGES) {
     const code = getPackageAccessCode(pkg.id);
@@ -42,7 +42,7 @@ test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
     assert.equal(getPackageAccessCode(removedId), undefined);
   }
 
-  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 110);
+  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 111);
 });
 
 test("kode akses Drill Pola Angka sesuai spesifikasi", () => {
@@ -215,6 +215,16 @@ test("kode akses Drill Bahasa Indonesia sesuai spesifikasi", () => {
   }
 });
 
+test("kode akses Drill Campuran sesuai spesifikasi", () => {
+  const id = "tiu-campuran-1";
+  const code = "TIUCAMPURAN1NX25";
+  assert.equal(getPackageAccessCode(id), code);
+  assert.equal(validatePackageAccessCode(id, code), true);
+  assert.equal(validatePackageAccessCode(id, code.toLowerCase()), true);
+  assert.equal(validatePackageAccessCode(id, `  ${code.toLowerCase()}  `), true);
+  assert.equal(validatePackageAccessCode(id, "SALAHKODE88"), false);
+});
+
 test("kode akses Mini TO TIU SKD CASN, Mini TO TWK, dan Mini TO TKP sesuai spesifikasi", () => {
   const tiuCode = getPackageAccessCode("mini-tiu-skd-casn");
   assert.equal(tiuCode, "MINITIUSKD4K82");
@@ -306,8 +316,8 @@ test("kode bundle MOGAJADIPNS membuka Try Out SKD Paket 1 dan seluruh Drill TIU"
     .map((pkg) => pkg.id);
   const expectedBundleIds = ["tryout-new-casn-1", ...tiuDrillIds];
 
-  assert.equal(tiuDrillIds.length, 42);
-  assert.equal(expectedBundleIds.length, 43);
+  assert.equal(tiuDrillIds.length, 43);
+  assert.equal(expectedBundleIds.length, 44);
   assert.deepEqual(BUNDLE_ACCESS_CODES.MOGAJADIPNS, expectedBundleIds);
   assert.deepEqual(getBundlePackageIds("  moga jadi pns  "), expectedBundleIds);
 

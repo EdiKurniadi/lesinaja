@@ -13,6 +13,7 @@ export interface Question {
   prompt: string;
   choices: Choice[];
   explanation: string;
+  hints?: string[];
 }
 
 export interface ExamRules {
@@ -39,6 +40,7 @@ export interface DrillPackage {
   topic: string;
   sequence: number;
   questions: Question[];
+  durationMinutes?: number;
 }
 
 export interface ActiveSession {

@@ -99,6 +99,7 @@ export const PACKAGE_ACCESS_CODES: Record<string, string> = {
   "tiu-penalaran-analitis-3": "TIUANALITIK3RS39",
   "tiu-penalaran-analitis-4": "TIUANALITIK4TU74",
   "tiu-penalaran-analitis-5": "TIUANALITIK5VW18",
+  "tiu-campuran-1": "TIUCAMPURAN1NX25",
 
   // === DRILL TKP ===
   "tkp-pelayanan-publik-1": "TKPPELAYANANPUBLIK1MN39",

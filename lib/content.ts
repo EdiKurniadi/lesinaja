@@ -2,6 +2,7 @@ import { EXAM_RULES } from "./exam-rules";
 import { ARITMATIKA_SOSIAL_DRILL_QUESTIONS } from "./aritmatika-sosial-drill-content";
 import { BAHASA_INDONESIA_DRILL_QUESTIONS } from "./bahasa-indonesia-drill-content";
 import { BELA_NEGARA_DRILL_QUESTIONS } from "./bela-negara-drill-content";
+import { CAMPURAN_DRILL_QUESTIONS } from "./campuran-drill-content";
 import { GEOMETRI_DRILL_QUESTIONS } from "./geometri-drill-content";
 import { INTEGRITAS_DRILL_QUESTIONS } from "./integritas-drill-content";
 import { JEJARING_KERJA_DRILL_QUESTIONS } from "./jejaring-kerja-drill-content";
@@ -356,7 +357,7 @@ export const ALL_EXAM_AND_TRYOUT_PACKAGES: ExamPackage[] = [
 
 const DRILL_TOPICS: Record<Category, string[]> = {
   TWK: ["Pancasila", "UUD 1945", "NKRI & Bhinneka", "Pilar Negara", "Nasionalisme", "Integritas", "Bela Negara", "Bahasa Indonesia"],
-  TIU: ["Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen", "Pola Angka", "Silogisme", "Penalaran Analitis"],
+  TIU: ["Aritmatika Sosial", "Perbandingan", "Pemodelan Matematika", "Statistika", "Geometri", "Kombinatorika & Peluang", "Pecahan, Desimal & Persen", "Pola Angka", "Silogisme", "Penalaran Analitis", "Campuran"],
   TKP: ["Pelayanan Publik", "Profesionalisme", "Jejaring Kerja", "Teknologi Informasi", "Sosial Budaya"],
 };
 
@@ -373,11 +374,16 @@ const DRILL_PACKAGE_COUNTS: Record<string, number> = {
   "TIU:Pola Angka": 5,
   "TIU:Silogisme": 5,
   "TIU:Penalaran Analitis": 5,
+  "TIU:Campuran": 1,
   "TKP:Pelayanan Publik": 5,
   "TKP:Profesionalisme": 5,
   "TKP:Jejaring Kerja": 5,
   "TKP:Teknologi Informasi": 5,
   "TKP:Sosial Budaya": 5,
+};
+
+const DRILL_PACKAGE_SIZES: Record<string, number> = {
+  "TIU:Campuran": 25,
 };
 
 const DRILL_PACKAGE_TITLES: Record<string, string> = {
@@ -387,6 +393,7 @@ const DRILL_PACKAGE_TITLES: Record<string, string> = {
   "tiu-pemodelan-matematika-4": "Pemodelan 4 — Masalah Umur",
   "tiu-pemodelan-matematika-5": "Pemodelan 5 — Masalah Umur",
   "tiu-pemodelan-matematika-6": "Pemodelan 6 — Masalah Umur",
+  "tiu-campuran-1": "Campuran 1 — Mini TO Numerik",
 };
 
 const drillSource: Question[] = [
@@ -408,6 +415,7 @@ const drillSource: Question[] = [
   ...POLA_ANGKA_DRILL_QUESTIONS,
   ...SILOGISME_DRILL_QUESTIONS,
   ...PENALARAN_ANALITIS_DRILL_QUESTIONS,
+  ...CAMPURAN_DRILL_QUESTIONS,
   ...PELAYANAN_PUBLIK_DRILL_QUESTIONS,
   ...PROFESIONALISME_DRILL_QUESTIONS,
   ...JEJARING_KERJA_DRILL_QUESTIONS,
@@ -425,9 +433,10 @@ function topicSlug(topic: string): string {
 export const DRILL_PACKAGES: DrillPackage[] = (Object.entries(DRILL_TOPICS) as [Category, string[]][]).flatMap(
   ([category, topics]) => topics.flatMap((topic) => {
     const packageCount = DRILL_PACKAGE_COUNTS[`${category}:${topic}`] ?? 2;
+    const packageSize = DRILL_PACKAGE_SIZES[`${category}:${topic}`] ?? 10;
     const questions = drillSource
       .filter((question) => question.category === category && question.topic === topic)
-      .slice(0, packageCount * 10);
+      .slice(0, packageCount * packageSize);
     return Array.from({ length: packageCount }, (_, index) => index + 1).map((sequence) => {
       const id = `${category.toLowerCase()}-${topicSlug(topic)}-${sequence}`;
       return {
@@ -436,7 +445,8 @@ export const DRILL_PACKAGES: DrillPackage[] = (Object.entries(DRILL_TOPICS) as [
         category,
         topic,
         sequence,
-        questions: questions.slice((sequence - 1) * 10, sequence * 10),
+        questions: questions.slice((sequence - 1) * packageSize, sequence * packageSize),
+        durationMinutes: packageSize,
       };
     });
   }),
@@ -512,7 +522,8 @@ export function validateContent(): string[] {
     if (!isAllTiu && !isAllTwk && !isAllTkp && !isTwkTkp) errors.push(`${item.id} harus hanya berisi soal TIU, TWK, TKP, atau kombinasi TWK-TKP`);
   }
   for (const item of DRILL_PACKAGES) {
-    if (item.questions.length !== 10) errors.push(`${item.id} berisi ${item.questions.length} soal`);
+    const expectedSize = DRILL_PACKAGE_SIZES[`${item.category}:${item.topic}`] ?? 10;
+    if (item.questions.length !== expectedSize) errors.push(`${item.id} berisi ${item.questions.length} soal`);
     if (item.questions.some((question) => question.category !== item.category || question.topic !== item.topic)) errors.push(`${item.id} memiliki soal di luar topik`);
   }
   return errors;

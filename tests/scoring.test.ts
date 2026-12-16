@@ -19,15 +19,15 @@ test("seluruh bank soal memenuhi kontrak konten", () => {
 });
 
 test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah paket terspesifikasi", () => {
-  assert.equal(DRILL_PACKAGES.length, 96);
+  assert.equal(DRILL_PACKAGES.length, 97);
   const groups = new Map<string, typeof DRILL_PACKAGES>();
   for (const drillPackage of DRILL_PACKAGES) {
-    assert.equal(drillPackage.questions.length, 10);
+    assert.equal(drillPackage.questions.length, drillPackage.topic === "Campuran" ? 25 : 10);
     assert.ok(drillPackage.questions.every((question) => question.category === drillPackage.category && question.topic === drillPackage.topic));
     const key = `${drillPackage.category}:${drillPackage.topic}`;
     groups.set(key, [...(groups.get(key) ?? []), drillPackage]);
   }
-  assert.equal(groups.size, 23);
+  assert.equal(groups.size, 24);
   for (const legacyTiuTopic of ["TIU:Kemampuan Verbal", "TIU:Kemampuan Numerik", "TIU:Deret & Pola", "TIU:Logika Analitis"]) {
     assert.equal(groups.has(legacyTiuTopic), false);
   }
@@ -46,18 +46,20 @@ test("topik drill lama memiliki dua paket sementara topik khusus memiliki jumlah
   assert.equal(groups.get("TIU:Pola Angka")?.length, 5);
   assert.equal(groups.get("TIU:Silogisme")?.length, 5);
   assert.equal(groups.get("TIU:Penalaran Analitis")?.length, 5);
+  assert.equal(groups.get("TIU:Campuran")?.length, 1);
   assert.equal(groups.get("TKP:Pelayanan Publik")?.length, 5);
   assert.equal(groups.get("TKP:Profesionalisme")?.length, 5);
   assert.equal(groups.get("TKP:Jejaring Kerja")?.length, 5);
   assert.equal(groups.get("TKP:Teknologi Informasi")?.length, 5);
   assert.equal(groups.get("TKP:Sosial Budaya")?.length, 5);
   assert.ok([...groups.entries()].every(([topic, packages]) => {
+    if (["TIU:Campuran"].includes(topic)) return packages.length === 1;
     if (["TWK:Pilar Negara", "TWK:Bahasa Indonesia"].includes(topic)) return packages.length === 4;
     if (["TIU:Pemodelan Matematika"].includes(topic)) return packages.length === 6;
     if (["TWK:Nasionalisme", "TWK:Integritas", "TWK:Bela Negara", "TIU:Aritmatika Sosial", "TIU:Perbandingan", "TIU:Pecahan, Desimal & Persen", "TIU:Pola Angka", "TIU:Silogisme", "TIU:Penalaran Analitis", "TKP:Pelayanan Publik", "TKP:Profesionalisme", "TKP:Jejaring Kerja", "TKP:Teknologi Informasi", "TKP:Sosial Budaya"].includes(topic)) return packages.length === 5;
     return packages.length === 2;
   }));
-  assert.equal(new Set(DRILL_PACKAGES.flatMap((item) => item.questions.map((question) => question.id))).size, 960);
+  assert.equal(new Set(DRILL_PACKAGES.flatMap((item) => item.questions.map((question) => question.id))).size, 985);
 });
 
 for (const { topic, slug } of [
@@ -101,6 +103,36 @@ for (const { topic, slug } of [
     assert.ok(questions.every((question) => question.explanation.trim().length > 0));
   });
 }
+
+test("satu paket Campuran memuat 25 soal TIU numerik beserta 3-5 petunjuk bertahap", () => {
+  const packages = DRILL_PACKAGES
+    .filter((item) => item.category === "TIU" && item.topic === "Campuran")
+    .sort((left, right) => left.sequence - right.sequence);
+  assert.deepEqual(packages.map((item) => item.sequence), [1]);
+  assert.deepEqual(packages.map((item) => item.id), ["tiu-campuran-1"]);
+  assert.equal(packages[0].durationMinutes, 25);
+
+  const questions = packages[0].questions;
+  assert.equal(questions.length, 25);
+  assert.equal(new Set(questions.map((question) => question.prompt)).size, 25);
+  assert.deepEqual(
+    questions.map((question) => question.id),
+    Array.from({ length: 25 }, (_, index) => `tiu-campuran-${String(index + 1).padStart(3, "0")}`),
+  );
+  assert.ok(questions.every((question) => question.choices.length === 5));
+  assert.ok(questions.every((question) => question.choices.filter((choice) => choice.score === 5).length === 1));
+  assert.ok(questions.every((question) => question.choices.filter((choice) => choice.score === 0).length === 4));
+  assert.ok(questions.every((question) => question.explanation.trim().length > 0));
+  assert.ok(
+    questions.every(
+      (question) =>
+        Array.isArray(question.hints) &&
+        question.hints.length >= 3 &&
+        question.hints.length <= 5 &&
+        question.hints.every((hint) => hint.trim().length > 0),
+    ),
+  );
+});
 
 test("enam paket Pemodelan Matematika memuat 60 soal TIU berurutan dengan kunci merata A-E", () => {
   const packages = DRILL_PACKAGES

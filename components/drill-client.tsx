@@ -115,7 +115,7 @@ export function DrillClient() {
       answers: {},
       flagged: [],
       currentIndex: 0,
-      deadlineAt: currentTime() + 10 * 60 * 1000,
+      deadlineAt: currentTime() + (drillPackage.durationMinutes ?? drillPackage.questions.length) * 60 * 1000,
       startedAt: currentTime(),
     };
     updateLearningState((learning) => ({ ...learning, activeDrill: nextSession, activeTryout: null }));
@@ -735,11 +735,18 @@ export function DrillClient() {
                             {isUnlocked ? <Key className="size-3" /> : <Lock className="size-3" />}
                             {isUnlocked ? "TERBUKA" : "PERLU KODE"}
                           </span>
-                          <span className="bg-secondary px-2 py-1 font-mono text-[10px] font-bold">10 SOAL</span>
+                          {drillPackage.questions.some((q) => (q.hints?.length ?? 0) > 0) && (
+                            <span className="border border-black bg-brand-blue px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                              HINT
+                            </span>
+                          )}
+                          <span className="bg-secondary px-2 py-1 font-mono text-[10px] font-bold">
+                            {drillPackage.questions.length} SOAL
+                          </span>
                         </div>
                       </div>
                       <h3 className="mt-7 text-2xl font-black tracking-[-.04em]">{drillPackage.title}</h3>
-                      <p className="mt-2 font-mono text-[11px] uppercase tracking-wider">{stats.length ? `${stats.length}/10 dicoba · ${percentage}%` : "Belum dikerjakan"}</p>
+                      <p className="mt-2 font-mono text-[11px] uppercase tracking-wider">{stats.length ? `${stats.length}/${drillPackage.questions.length} dicoba · ${percentage}%` : "Belum dikerjakan"}</p>
                       <Button type="button" onClick={() => handleInitiateDrill(drillPackage)} className="mt-5 h-11 w-full rounded-none">
                         {isUnlocked ? "Mulai paket" : "Buka & Mulai"} <ArrowRight />
                       </Button>
@@ -928,7 +935,7 @@ export function DrillClient() {
         </div>
       }
     >
-      <QuestionCard question={current} selectedId={selectedId} onSelect={select} />
+      <QuestionCard question={current} selectedId={selectedId} onSelect={select} showHints />
     </ExamShell>
   );
 }
