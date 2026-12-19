@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   BUNDLE_ACCESS_CODES,
+  EXTRA_ACCESS_CODES,
   MASTER_ACCESS_CODES,
   PACKAGE_ACCESS_CODES,
   getBundlePackageIds,
@@ -9,12 +10,13 @@ import {
   getUnlockedPackageIdsForAccessCode,
   isMasterAccessCode,
   normalizeAccessCode,
+  validateExtraAccessCode,
   validatePackageAccessCode,
 } from "../lib/access-codes";
 import { ALL_TRYOUT_PACKAGES, DRILL_PACKAGES } from "../lib/content";
 
 test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
-  assert.equal(ALL_TRYOUT_PACKAGES.length, 14);
+  assert.equal(ALL_TRYOUT_PACKAGES.length, 16);
   assert.equal(DRILL_PACKAGES.length, 97);
 
   for (const pkg of ALL_TRYOUT_PACKAGES) {
@@ -42,7 +44,7 @@ test("seluruh paket tryout dan drill memiliki kode akses terdaftar", () => {
     assert.equal(getPackageAccessCode(removedId), undefined);
   }
 
-  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 111);
+  assert.equal(Object.keys(PACKAGE_ACCESS_CODES).length, 113);
 });
 
 test("kode akses Drill Pola Angka sesuai spesifikasi", () => {
@@ -352,4 +354,21 @@ test("kode bundle MOGAJADIPNS membuka Try Out SKD Paket 1 dan seluruh Drill TIU"
   );
   assert.equal(validatePackageAccessCode("tryout-new-casn-1", "TOCASN1NIPSQUAD"), true);
   assert.equal(validatePackageAccessCode("tiu-pola-angka-1", "TIUPOLAANGKA1AB48"), true);
+});
+
+test("kode akses Extra membuka seluruh paket Extra beserta kode master", () => {
+  assert.ok(EXTRA_ACCESS_CODES.length > 0);
+  for (const code of EXTRA_ACCESS_CODES) {
+    assert.equal(validateExtraAccessCode(code), true);
+    assert.equal(validateExtraAccessCode(code.toLowerCase()), true);
+    assert.equal(validateExtraAccessCode(`  ${code}  `), true);
+  }
+  for (const master of MASTER_ACCESS_CODES) {
+    assert.equal(validateExtraAccessCode(master), true);
+    assert.equal(validateExtraAccessCode(`  ${master.toLowerCase()}  `), true);
+  }
+  assert.equal(validateExtraAccessCode(""), false);
+  assert.equal(validateExtraAccessCode("   "), false);
+  assert.equal(validateExtraAccessCode("KODESALAH"), false);
+  assert.equal(validateExtraAccessCode("TOCASN1NIPSQUAD"), false);
 });

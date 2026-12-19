@@ -1,14 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { getPackage, getPackageForReview, getQuestion, MINI_TRYOUT_PACKAGES } from "../lib/content";
+import { getPackage, getPackageForReview, getQuestion, MINI_TRYOUT_PACKAGES, validateContent } from "../lib/content";
 import { getPackageAccessCode, validatePackageAccessCode } from "../lib/access-codes";
 import { extractQuestionImageUrls } from "../lib/asset-preload";
 import { choiceScore, scoreAttempt } from "../lib/scoring";
 import { MINI_TIU_9_QUESTIONS } from "../lib/mini-tiu-9-content";
 import { MINI_TIU_10_QUESTIONS } from "../lib/mini-tiu-10-content";
+import { NEW_CASN_3_TIU_QUESTIONS } from "../lib/new-casn-3-tiu-content";
+import { NEW_CASN_4_TIU_QUESTIONS } from "../lib/new-casn-4-tiu-content";
 
-for (const [number, tiu] of [[1, MINI_TIU_9_QUESTIONS], [2, MINI_TIU_10_QUESTIONS]] as const) {
+for (const [number, tiu, expectedImages] of [
+  [1, MINI_TIU_9_QUESTIONS, 29],
+  [2, MINI_TIU_10_QUESTIONS, 29],
+  [3, NEW_CASN_3_TIU_QUESTIONS, 43],
+  [4, NEW_CASN_4_TIU_QUESTIONS, 43],
+] as const) {
   const packageId = `tryout-new-casn-${number}`;
   test(`try out ${number}: 110 soal berurutan TWK/TIU/TKP, 100 menit, maksimum 550`, () => {
     const pkg = getPackage(packageId)!;
@@ -35,11 +42,12 @@ for (const [number, tiu] of [[1, MINI_TIU_9_QUESTIONS], [2, MINI_TIU_10_QUESTION
     assert.equal(empty.totalScore, 0);
     assert.equal(empty.passed, false);
     const urls = extractQuestionImageUrls(pkg.questions);
-    assert.equal(urls.length, 29);
+    assert.equal(urls.length, expectedImages);
     for (const url of urls) assert.ok(existsSync(`public${url}`), url);
     assert.equal(getPackageAccessCode(packageId), `TOCASN${number}NIPSQUAD`);
     assert.equal(validatePackageAccessCode(packageId, `  tocasn${number}nipsquad  `), true);
-    assert.equal(validatePackageAccessCode(packageId, `TOCASN${3 - number}NIPSQUAD`), false);
+    const other = number === 1 ? 2 : 1;
+    assert.equal(validatePackageAccessCode(packageId, `TOCASN${other}NIPSQUAD`), false);
   });
 }
 
@@ -68,6 +76,20 @@ test("Paket A dan B tidak ditawarkan lagi; kedua try out SKD tetap tersedia", ()
   }
   assert.equal(getPackage("tryout-new-casn-1")!.title, "Try Out SKD Paket 1");
   assert.equal(getPackage("tryout-new-casn-2")!.title, "Try Out SKD Paket 2");
+  assert.equal(getPackage("tryout-new-casn-3")!.title, "Try Out SKD Paket 3");
+  assert.equal(getPackage("tryout-new-casn-4")!.title, "Try Out SKD Paket 4");
+});
+
+test("validasi konten seluruh paket dan perbaikan tukar pembahasan TWK 3 no. 13/15", () => {
+  assert.deepEqual(validateContent(), []);
+  const twk13 = getQuestion("new-casn-3-twk-13")!;
+  assert.equal(twk13.choices.find((c) => c.score === 5)!.id, "c");
+  assert.ok(twk13.prompt.includes("Gempa bumi"));
+  assert.ok(twk13.explanation.includes("posko"));
+  const twk15 = getQuestion("new-casn-3-twk-15")!;
+  assert.equal(twk15.choices.find((c) => c.score === 5)!.id, "e");
+  assert.ok(twk15.prompt.includes("desa pesisir"));
+  assert.ok(twk15.explanation.includes("kemeriahan kegiatan"));
 });
 
 test("koreksi TWK duplikat dan bobot TKP mengikuti hasil audit PDF", () => {

@@ -14,6 +14,7 @@ import {
   Image as ImageIcon,
   Key,
   Layers,
+  Lock,
   Play,
   RotateCcw,
   Search,
@@ -38,6 +39,7 @@ import { ExtraResultView } from "@/components/extra-result-view";
 import { PageFrame } from "@/components/page-frame";
 import { PreparingExamOverlay } from "@/components/preparing-exam-overlay";
 import { QuestionCard } from "@/components/question-card";
+import { validateExtraAccessCode } from "@/lib/access-codes";
 import { preloadQuestionAssets } from "@/lib/asset-preload";
 import { CATEGORIES } from "@/lib/exam-rules";
 import {
@@ -167,6 +169,10 @@ export function ExtraClient() {
   // Start confirmation dialog state
   const [pendingMeta, setPendingMeta] = useState<ExtraPackageMeta | null>(null);
   const [untimedMode, setUntimedMode] = useState(false);
+  const [accessCodeInput, setAccessCodeInput] = useState("");
+  const [accessCodeError, setAccessCodeError] = useState<string | null>(null);
+
+  const isExtraUnlocked = Boolean(extraState.unlockedAll);
 
   const filterBarRef = useRef<HTMLDivElement>(null);
   const urlInitializedRef = useRef(false);
@@ -406,9 +412,17 @@ export function ExtraClient() {
 
   async function handleStartConfirmed() {
     if (!pendingMeta) return;
+    if (!isExtraUnlocked) {
+      if (!validateExtraAccessCode(accessCodeInput)) {
+        setAccessCodeError("Kode akses tidak valid. Silakan periksa kembali.");
+        return;
+      }
+    }
     const meta = pendingMeta;
     const isUntimed = untimedMode;
     setPendingMeta(null);
+    setAccessCodeInput("");
+    setAccessCodeError(null);
     setIsPreparing(true);
     setLoadError(null);
 
@@ -431,7 +445,11 @@ export function ExtraClient() {
         untimed: isUntimed,
         deadlineAt: isUntimed ? undefined : startedAt + meta.durationMinutes * 60_000,
       };
-      updateExtraState((prev) => ({ ...prev, activeSession: nextSession }));
+      updateExtraState((prev) => ({
+        ...prev,
+        unlockedAll: true,
+        activeSession: nextSession,
+      }));
       setActivePackage(data);
       setReviewRecord(null);
       setView("exam");
@@ -1201,6 +1219,15 @@ export function ExtraClient() {
                                 Mode Mandiri
                               </span>
                             )}
+                            {isExtraUnlocked ? (
+                              <span className="border border-black bg-signal px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-black">
+                                Terbuka
+                              </span>
+                            ) : (
+                              <span className="border border-black bg-secondary px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-brand-red">
+                                Perlu Kode
+                              </span>
+                            )}
                           </div>
                           <button
                             type="button"
@@ -1293,6 +1320,8 @@ export function ExtraClient() {
                             onClick={() => {
                               setPendingMeta(pkg);
                               setUntimedMode(false);
+                              setAccessCodeInput("");
+                              setAccessCodeError(null);
                             }}
                             className="h-11 w-full rounded-none"
                           >
@@ -1449,6 +1478,62 @@ export function ExtraClient() {
                       </span>
                     </button>
                   </div>
+                </div>
+
+                <div className="border-2 border-black bg-warm-white p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[.14em] text-brand-blue">
+                      <Key className="size-3.5" /> Kode Akses Extra
+                    </span>
+                    {isExtraUnlocked ? (
+                      <span className="inline-flex items-center gap-1 border border-black bg-signal px-2 py-0.5 font-mono text-[10px] font-bold text-black uppercase">
+                        <Check className="size-3" /> Paket Terbuka
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 border border-black bg-secondary px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-brand-red">
+                        <Lock className="size-3" /> Terkunci
+                      </span>
+                    )}
+                  </div>
+                  {isExtraUnlocked ? (
+                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                      Seluruh paket Extra sudah terverifikasi dan terbuka pada perangkat ini. Kamu
+                      dapat langsung menekan tombol mulai.
+                    </p>
+                  ) : (
+                    <div className="mt-3 space-y-2">
+                      <input
+                        id="extra-access-code-input"
+                        type="text"
+                        value={accessCodeInput}
+                        onChange={(e) => {
+                          setAccessCodeInput(e.target.value.toUpperCase());
+                          if (accessCodeError) setAccessCodeError(null);
+                        }}
+                        onKeyDown={(e) => {
+                          e.stopPropagation();
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            void handleStartConfirmed();
+                          }
+                        }}
+                        onKeyUp={(e) => e.stopPropagation()}
+                        onKeyPress={(e) => e.stopPropagation()}
+                        autoComplete="off"
+                        autoCorrect="off"
+                        autoCapitalize="characters"
+                        spellCheck={false}
+                        autoFocus
+                        placeholder="Masukkan kode akses"
+                        className="h-11 w-full border-2 border-black bg-background px-3 font-mono text-sm font-bold uppercase tracking-wider placeholder:normal-case placeholder:font-normal placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-brand-blue"
+                      />
+                      {accessCodeError && (
+                        <p className="flex items-center gap-1 font-mono text-xs font-bold text-brand-red">
+                          <X className="size-3.5 shrink-0" /> {accessCodeError}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {!pendingMeta.hasAnswerKey && (

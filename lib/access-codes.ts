@@ -6,10 +6,14 @@
 
 export const MASTER_ACCESS_CODES: string[] = ["LESINAJASUPER", "LESINAJA2026"];
 
+export const EXTRA_ACCESS_CODES: string[] = ["EXTRALESINAJA2026"];
+
 export const PACKAGE_ACCESS_CODES: Record<string, string> = {
   // === FULL TRY OUT ===
   "tryout-new-casn-1": "TOCASN1NIPSQUAD",
   "tryout-new-casn-2": "TOCASN2NIPSQUAD",
+  "tryout-new-casn-3": "TOCASN3NIPSQUAD",
+  "tryout-new-casn-4": "TOCASN4NIPSQUAD",
 
   // === MINI TRY OUT TIU, TWK, TKP ===
   "mini-tiu-kedinasan": "MINITOTIU1KD92",
@@ -147,6 +151,13 @@ export function normalizeAccessCode(input: string): string {
 export function isMasterAccessCode(input: string): boolean {
   const normalized = normalizeAccessCode(input);
   return MASTER_ACCESS_CODES.includes(normalized);
+}
+
+export function validateExtraAccessCode(input: string): boolean {
+  const normalized = normalizeAccessCode(input);
+  if (!normalized) return false;
+  if (isMasterAccessCode(normalized)) return true;
+  return EXTRA_ACCESS_CODES.includes(normalized);
 }
 
 export function getBundlePackageIds(input: string): string[] {

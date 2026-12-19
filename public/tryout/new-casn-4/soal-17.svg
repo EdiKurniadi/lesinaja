@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 200" width="554" height="200" role="img">
+  <rect width="554" height="200" rx="10" fill="#ffffff"/>
+  <g transform="translate(10, 10)">
+      <rect x="0" y="0" width="166" height="180" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="83" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#475569">Bagan 1</text>
+      <g transform="translate(8, 26)">
+        <line x1="75" y1="26" x2="75" y2="124" stroke="#334155" stroke-width="2.2"/>
+        <line x1="26" y1="75" x2="124" y2="75" stroke="#334155" stroke-width="2.2"/>
+        <circle cx="75" cy="24" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="75" cy="126" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="24" cy="75" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="126" cy="75" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <rect x="55" y="55" width="40" height="40" rx="8" fill="#1e3a8a"/>
+        <text x="75" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">6</text>
+        <text x="75" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">5</text>
+        <text x="24" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">8</text>
+        <text x="126" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">7</text>
+        <text x="75" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">15</text>
+      </g>
+    </g>
+  <g transform="translate(194, 10)">
+      <rect x="0" y="0" width="166" height="180" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="83" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#475569">Bagan 2</text>
+      <g transform="translate(8, 26)">
+        <line x1="75" y1="26" x2="75" y2="124" stroke="#334155" stroke-width="2.2"/>
+        <line x1="26" y1="75" x2="124" y2="75" stroke="#334155" stroke-width="2.2"/>
+        <circle cx="75" cy="24" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="75" cy="126" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="24" cy="75" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="126" cy="75" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <rect x="55" y="55" width="40" height="40" rx="8" fill="#1e3a8a"/>
+        <text x="75" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">8</text>
+        <text x="75" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">4</text>
+        <text x="24" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">9</text>
+        <text x="126" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">5</text>
+        <text x="75" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">18</text>
+      </g>
+    </g>
+  <g transform="translate(378, 10)">
+      <rect x="0" y="0" width="166" height="180" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="83" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#475569">Bagan 3</text>
+      <g transform="translate(8, 26)">
+        <line x1="75" y1="26" x2="75" y2="124" stroke="#334155" stroke-width="2.2"/>
+        <line x1="26" y1="75" x2="124" y2="75" stroke="#334155" stroke-width="2.2"/>
+        <circle cx="75" cy="24" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="75" cy="126" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="24" cy="75" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="126" cy="75" r="17" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.2"/>
+        <rect x="55" y="55" width="40" height="40" rx="8" fill="#1e3a8a"/>
+        <text x="75" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">7</text>
+        <text x="75" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">6</text>
+        <text x="24" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">11</text>
+        <text x="126" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">8</text>
+        <text x="75" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ffffff">z</text>
+      </g>
+    </g>
+</svg>

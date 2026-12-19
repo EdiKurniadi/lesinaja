@@ -18,6 +18,7 @@ export function createDefaultExtraState(): ExtraStorageState {
     activeSession: null,
     history: [],
     bookmarks: [],
+    unlockedAll: false,
     updatedAt: 0,
   };
 }
@@ -74,6 +75,7 @@ function sanitizeExtraState(value: unknown): ExtraStorageState {
     bookmarks: Array.isArray(input.bookmarks)
       ? input.bookmarks.filter((item): item is string => typeof item === "string")
       : [],
+    unlockedAll: Boolean(input.unlockedAll),
     updatedAt: typeof input.updatedAt === "number" ? input.updatedAt : Date.now(),
   };
 }

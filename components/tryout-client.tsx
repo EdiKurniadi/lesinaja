@@ -305,7 +305,7 @@ export function TryoutClient() {
               const attempts = state.attempts.filter((attempt) => attempt.packageId === item.id);
               const isFullUnlocked = Boolean(state.unlockedPackages?.includes(item.id));
               return (
-                <article key={item.id} className="border-b border-black p-5 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0 sm:p-8 lg:p-10">
+                <article key={item.id} className="border-b border-black p-5 last:border-b-0 lg:odd:border-r lg:[&:nth-last-child(-n+2)]:border-b-0 sm:p-8 lg:p-10">
                   <div className="flex items-start justify-between gap-4">
                     <span className="font-mono text-xs">/{String(index + 1).padStart(2, "0")}</span>
                     <div className="flex items-center gap-2">

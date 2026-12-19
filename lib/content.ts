@@ -20,8 +20,14 @@ import { MINI_TIU_10_QUESTIONS } from "./mini-tiu-10-content";
 import { MINI_TIU_11_QUESTIONS } from "./mini-tiu-11-content";
 import { NEW_CASN_1_TWK_QUESTIONS } from "./new-casn-1-twk-content";
 import { NEW_CASN_2_TWK_QUESTIONS } from "./new-casn-2-twk-content";
+import { NEW_CASN_3_TWK_QUESTIONS } from "./new-casn-3-twk-content";
+import { NEW_CASN_4_TWK_QUESTIONS } from "./new-casn-4-twk-content";
+import { NEW_CASN_3_TIU_QUESTIONS } from "./new-casn-3-tiu-content";
+import { NEW_CASN_4_TIU_QUESTIONS } from "./new-casn-4-tiu-content";
 import { NEW_CASN_1_TKP_QUESTIONS } from "./new-casn-1-tkp-content";
 import { NEW_CASN_2_TKP_QUESTIONS } from "./new-casn-2-tkp-content";
+import { NEW_CASN_3_TKP_QUESTIONS } from "./new-casn-3-tkp-content";
+import { NEW_CASN_4_TKP_QUESTIONS } from "./new-casn-4-tkp-content";
 import { MINI_TWK_QUESTIONS } from "./mini-twk-content";
 import { MINI_TKP_QUESTIONS } from "./mini-tkp-content";
 import { MINI_TWK_TKP_QUESTIONS } from "./mini-twk-tkp-content";
@@ -243,6 +249,22 @@ export const EXAM_PACKAGES: ExamPackage[] = [
     title: "Try Out SKD Paket 2",
     description: "30 soal TWK, 35 soal TIU dan 45 soal TKP. Pembahasan lengkap setelah ujian selesai.",
     questions: [...NEW_CASN_2_TWK_QUESTIONS, ...MINI_TIU_10_QUESTIONS, ...NEW_CASN_2_TKP_QUESTIONS],
+    durationMinutes: 100,
+  },
+  {
+    id: "tryout-new-casn-3",
+    kind: "full",
+    title: "Try Out SKD Paket 3",
+    description: "30 soal TWK, 35 soal TIU dan 45 soal TKP. Pembahasan lengkap setelah ujian selesai.",
+    questions: [...NEW_CASN_3_TWK_QUESTIONS, ...NEW_CASN_3_TIU_QUESTIONS, ...NEW_CASN_3_TKP_QUESTIONS],
+    durationMinutes: 100,
+  },
+  {
+    id: "tryout-new-casn-4",
+    kind: "full",
+    title: "Try Out SKD Paket 4",
+    description: "30 soal TWK, 35 soal TIU dan 45 soal TKP. Pembahasan lengkap setelah ujian selesai.",
+    questions: [...NEW_CASN_4_TWK_QUESTIONS, ...NEW_CASN_4_TIU_QUESTIONS, ...NEW_CASN_4_TKP_QUESTIONS],
     durationMinutes: 100,
   },
 ];

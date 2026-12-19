@@ -83,5 +83,6 @@ export interface ExtraStorageState {
   activeSession: ExtraActiveSession | null;
   history: ExtraAttemptRecord[];
   bookmarks: string[];
+  unlockedAll?: boolean;
   updatedAt: number;
 }
